@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Sign in with Apple · Apple Pay · Apple In-App Purchase · Generative AI · Machine learning · iCloud · Wallet · HealthKit · Maps · SharePlay · VoiceOver
 
-## Sign in with Apple
+## Sign in with Apple (HIG: `sign-in-with-apple`)
 All platforms plus web and non-Apple platforms.
 Flow
 - Ask only in exchange for value; explain benefit; delay as long as possible.
@@ -27,7 +27,7 @@ Custom button (iOS, macOS, web; reviewed by App Review)
 - Title font size 43% of button height (height = 233% of font size). Default height 44 pt recommended on iOS; PNG only at 44 pt. Title-to-right-edge margin at least 8% of width. Logo may be inset to align with other logos.
 - Logo-only: 1:1, no horizontal padding, mask to change shape; PNG only at 44x44.
 
-## Apple Pay
+## Apple Pay (HIG: `apple-pay`)
 - Offer wherever supported; hide where not. If you detect an active card, Apple Pay must be a primary option everywhere you use the API, not a separate flow.
 - Apple Pay buttons only start payment or setup. Custom start button must not show "Apple Pay" or logo (then mention acceptance via mark or text on same page). The mark is never a button.
 - Don't hide or disable the button; validate on tap and explain (highlight, navigate to the field).
@@ -49,7 +49,7 @@ Buttons
 - Mark: Apple artwork, change height only (at least as tall as other brand marks); clear space 1/10 height; no effects, rotation, animation.
 - Text: "Apple Pay" exactly, never plural/possessive/translated; no Apple logo for "Apple"; ® on first body mention in US, not at checkout selection. Text-only selection label only if all options are text-only.
 
-## Apple In-App Purchase
+## Apple In-App Purchase (HIG: `apple-in-app-purchase`)
 - Types: consumable, non-consumable, auto-renewable subscription, non-renewing subscription. Very large catalogs: Advanced Commerce API.
 - Let people try first; store styled like app; short product names that don't wrap; always show total billing price; hide or explain store when `canMakePayments` is false; never modify or replicate the system confirmation sheet.
 - Family Sharing (up to five additional members): mention prominently; customize copy for family members.
@@ -60,7 +60,7 @@ Buttons
 - Management: show renewal date; prefer `showManageSubscriptions(in:)`; retention/win-back offers OK; cancellation must always be easy.
 - watchOS: same required information; describe differences from other versions; modal sheet with Close (or custom flow with Close/Cancel); options as separate labeled buttons or list plus button.
 
-## Generative AI
+## Generative AI (HIG: `generative-ai`)
 - Keep people in control: dismiss, revert, retry; handle sensitive content carefully; clearly identify where AI is used; never pass AI off as human; meet regional disclosure law.
 - Don't infer personal/cultural traits; ask. Test with diverse users.
 - Use only where value is clear; provide non-AI fallback when possible; app works when AI unavailable or declined.
@@ -77,7 +77,7 @@ Buttons
 - Consider multiple distinct alternatives.
 - Voluntary, non-interrupting feedback (thumbs up/down, detailed option). Keep model swappable; retest on model updates.
 
-## Machine learning
+## Machine learning (HIG: `machine-learning`)
 - Decide role: critical/complementary, private/public, proactive/reactive, visible/invisible, dynamic/static. Proactive and sensitive features need higher quality.
 - Explicit feedback: only when necessary, voluntary; describe consequences ("Suggest less pop music"), avoid "dislike"; no icon-only options; act immediately and persist.
 - Implicit feedback: protect data, disclose sharing and offer limits; keep room for exploration; multiple signals; withhold sensitive suggestions; favor recent; update on a cadence matching expectations; UI changes skew signals.
@@ -88,7 +88,7 @@ Buttons
 - Attribution: factual ("Because you've read nonfiction", not "love"), balanced specificity, no jargon.
 - Limitations: set expectations, placeholder hints, live guidance, offer alternatives instead of no results, explain causes, announce when fixed.
 
-## iCloud
+## iCloud (HIG: `icloud`)
 - Work automatically; if offering a choice, all-or-nothing on first launch; don't ask per document.
 - Keep content current; for large files let people control downloads and flag newer versions; subtle progress if over a few seconds.
 - Store user-created content only, not regenerable resources; mind the Documents folder (backed up).
@@ -96,7 +96,7 @@ Buttons
 - Sync app state and appropriate settings.
 - Confirm before deletion (removes from all devices). Auto-resolve conflicts, else unobtrusive early chooser. Include iCloud content in search. Games: GameSave.
 
-## Wallet
+## Wallet (HIG: `wallet`)
 - Offer to add passes at the moment created; background add after one-time authorization; suggest web-made passes once (don't ask again); add groups at once; "Add to Apple Wallet" button (`PKAddPassButton`) near pass info; "View in Wallet" link; set expiry/relevant date/voided; permission before deleting; provide relevance; keep updated.
 - Change messages only for time-critical updates, never marketing.
 - Styles: boarding (semantic tags for airline), coupon, event ticket (poster needs semantic tags), store card, poster generic, generic. Also include pass fields with semantic tags for older iOS.
@@ -106,7 +106,7 @@ Buttons
 - Orders: auto-add after Apple Pay (`PKPaymentOrderDetails`, `ApplePayPaymentOrderDetails`); "Track with Apple Wallet" button (`AddOrderToWalletButton`, iOS 17+); available immediately; keep status current; logo and product images 300x300 PNG/JPEG, nontransparent, no lifestyle shots; merchant website link at minimum; universal link to manage; use `shipped` if no carrier detail; be explicit on Issue/Canceled; no duplicate notifications.
 - Verify with Wallet (iOS 16+): show only if supported, with fallback; ask at the moment needed, not at signup; purpose string one sentence, sentence case, active voice, period; request minimum (age threshold, not birth date); state retention. System button: white on black, optional outline, adjustable radius.
 
-## HealthKit
+## HealthKit (HIG: `healthkit`)
 Platforms: iOS, iPadOS, watchOS.
 - Don't request health data without health/fitness functionality. Privacy policy URL required.
 - Request at the moment of need, every time access is needed; add clear purpose text to the system sheet; don't replicate it with custom screens.
@@ -115,7 +115,7 @@ Platforms: iOS, iPadOS, watchOS.
 - Apple Health icon: Apple artwork only, name "Apple Health" nearby, no smaller than other app icons, not a button, no masking/effects, clear space 1/10 height, not inline in text; no Health app screenshots.
 - Say "Apple Health" or "the Apple Health app"; never "HealthKit" in user-facing text.
 
-## Maps
+## Maps (HIG: `maps`)
 Platforms: all; web via MapKit JS / Maps Embed API.
 - Keep interactive (zoom, pan). Default vs muted emphasis (muted when your data is rich). Offer search and category filters; distinct selection; cluster overlapping points.
 - Don't permanently cover Apple logo/legal link: ~7 pt side, 10 pt vertical padding; fixed to map; 10 pt above a bottom card's lowest resting position. Not shown on maps under 200x100 px.
@@ -124,14 +124,14 @@ Platforms: all; web via MapKit JS / Maps Embed API.
 - Indoor: detail by zoom, floor picker with numbers, don't imitate Apple Maps, limit scrolling beyond venue, dim surroundings, consider transit links.
 - watchOS: static snapshot, tap opens Maps; max 5 annotations; fits screen without scrolling; smallest region containing points.
 
-## SharePlay
+## SharePlay (HIG: `shareplay`)
 - Real-time activities; offer save/share for async. Each participant needs own purchase/subscription.
 - Clear start (button with SharePlay symbol, share sheet); join with minimal friction, deferring setup; concise invitation description; show who did what.
 - "SharePlay" as noun or verb; no adjectives ("virtual", "spatial"); never "SharePlayed/SharePlays/SharePlaying".
 - iOS/iPadOS/macOS: support Picture in Picture / background window for video.
 - visionOS: prefer starting from a window; don't offer takeover of single-user objects; last change wins; keep views synced; ask before immersion changes interrupt mid-task; per-person volume/subtitles; easy rejoin; support non-spatial-Persona participants. Templates: side-by-side (viewing), surround (tabletop), conversational (background task); tie changes to explicit actions, fade. Custom: up to 5 spatial Personas (define all seats up front), at least 1 m apart, balanced fill order, roles independent of seats.
 
-## VoiceOver
+## VoiceOver (HIG: `voiceover`)
 Page new 2025-03-07. All platforms (and Unity via plug-ins).
 - Labels for all key elements, including custom; keep current.
 - Describe meaningful images (only what the image adds); hide decorative ones.

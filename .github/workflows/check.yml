@@ -1,0 +1,33 @@
+# @file: check.yml
+# @desc: repository checks and weekly drift
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check.py
+      - name: Stock macOS Python
+        if: runner.os == 'macOS'
+        run: /usr/bin/python3 scripts/check.py
+
+  drift:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/hig_drift.py

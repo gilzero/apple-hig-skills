@@ -63,14 +63,14 @@ A site added to the Home Screen (or the Dock on Mac) runs in its own window with
 - The standard meanings still apply: a square with an up arrow shares, a magnifying glass searches, an ellipsis is More, a trash can deletes, a plus adds, a chevron goes back, an ✕ closes.
 - Do not use Apple product images, the Apple logo, or lookalike system UI (a fake status bar, a fake iOS alert, a fake permission sheet). Apple's trademarks guidelines forbid the first two, and the third misleads people.
 
-## Web content inside a native app
+## Web content inside a native app (HIG: `web-views`)
 
 - A web view inside an app should not behave like a browser. Provide back and forward only when the content spans several pages.
 - Match the host app: system font, the app's accent color, both appearances, Dynamic Type through `-apple-system-body`, safe areas from the host.
 - Drop anything that reads as web chrome: cookie-banner-style overlays where the app already has consent, a site header and footer, "open in app" banners.
 - Do not use a web view to rebuild what a native control already does.
 
-## iPhone Duo and other resizing
+## iPhone Duo and other resizing (HIG: `designing-for-iphone-duo`)
 
 The foldable iPhone has a compact outer display and a regular-width inner display, and its apps change size as it opens. On Apple platforms windows also resize in iPad windowing, Split View, Stage Manager and iPhone Mirroring.
 
@@ -98,7 +98,7 @@ Say so plainly when asked for these, and offer the nearest honest substitute.
 - System components: the real share sheet is `navigator.share()`; real pickers are `<input type="date|time|color|file">`, `<select>`; real payment and sign-in are Apple's SDK buttons below. Prefer these over imitations.
 - Widgets, Live Activities, the Dynamic Island, complications, Siri and App Shortcuts are native only.
 
-## Sign in with Apple
+## Sign in with Apple (HIG: `sign-in-with-apple`)
 On the web use Sign in with Apple JS, which renders the approved button from attributes for color, border, type and corner radius. Offer it wherever you offer other third-party sign-in.
 All platforms plus web and non-Apple platforms.
 Flow
@@ -122,7 +122,7 @@ Custom button (iOS, macOS, web; reviewed by App Review)
 - Title font size 43% of button height (height = 233% of font size). Default height 44 pt recommended on iOS; PNG only at 44 pt. Title-to-right-edge margin at least 8% of width. Logo may be inset to align with other logos.
 - Logo-only: 1:1, no horizontal padding, mask to change shape; PNG only at 44x44.
 
-## Apple Pay
+## Apple Pay (HIG: `apple-pay`)
 On the web use the Apple Pay JS SDK's `<apple-pay-button>` element with its `buttonstyle`, `type` and `locale` attributes; never draw the button yourself. Show it only when the device can pay.
 - Offer wherever supported; hide where not. If you detect an active card, Apple Pay must be a primary option everywhere you use the API, not a separate flow.
 - Apple Pay buttons only start payment or setup. Custom start button must not show "Apple Pay" or logo (then mention acceptance via mark or text on same page). The mark is never a button.
@@ -145,7 +145,7 @@ Buttons
 - Mark: Apple artwork, change height only (at least as tall as other brand marks); clear space 1/10 height; no effects, rotation, animation.
 - Text: "Apple Pay" exactly, never plural/possessive/translated; no Apple logo for "Apple"; ® on first body mention in US, not at checkout selection. Text-only selection label only if all options are text-only.
 
-## Maps
+## Maps (HIG: `maps`)
 On the web this is MapKit JS or the Maps Embed API.
 Platforms: all; web via MapKit JS / Maps Embed API.
 - Keep interactive (zoom, pan). Default vs muted emphasis (muted when your data is rich). Offer search and category filters; distinct selection; cluster overlapping points.

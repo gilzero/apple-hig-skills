@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Widgets · Live Activities · Notifications · Controls · App Shortcuts · Snippets · Siri · Home Screen quick actions · App Clips
 
-## Widgets
+## Widgets (HIG: `widgets`)
 
 Families and contexts
 - System small: iPhone (Home, Today View, StandBy, CarPlay, HomeView), iPad (Home, Today, Lock Screen), Mac (desktop, Notification Center), visionOS.
@@ -73,7 +73,7 @@ iPadOS canvas then on-screen device size (small / medium / large / XL); system r
 visionOS pt (mm at 100%): small 158x158 (268x268); medium 338x158 (574x268); large 338x354 (574x600); XL 450x338 (763x574); XL portrait 338x450 (574x763).
 watchOS Smart Stack pt: 40mm 152x69.5; 41mm 165x72.5; 42mm 176x72.5; 44mm 173x76.5; 45mm 184x80.5; 46mm 194x80.5; 49mm Ultra 3/4 198x81.5; Ultra 1/2 191x81.5.
 
-## Live Activities
+## Live Activities (HIG: `live-activities`)
 - Starts on iPhone/iPad; appears on Lock Screen, Home Screen, Dynamic Island and StandBy (iPhone), Mac menu bar, Watch Smart Stack, CarPlay Dashboard.
 - Must support all four presentations: compact, minimal, expanded (touch and hold), Lock Screen.
 
@@ -112,7 +112,7 @@ Sizes (pt)
 - macOS: iOS dimensions. watchOS: same as Smart Stack widget sizes above.
 - CarPlay: 240x78, 240x100, 170x78; test widescreen 1920x720, portrait 900x1200, standard 800x480.
 
-## Notifications
+## Notifications (HIG: `notifications`)
 - Consent required first. Styles: banner, badge, Notification Center; communication notifications show avatars/group names instead of app icon.
 - Concise and informative. Don't send multiples for the same thing. Don't instruct people to do tasks in the app (use actions). Errors use alerts, not notifications.
 - Foreground app: no notification shown; surface info quietly (badge, insert into view).
@@ -132,7 +132,7 @@ watchOS
 - Up to four custom actions, shared from the iPhone app's registered types.
 - Double tap triggers the first nondestructive action: put the most used first.
 
-## Controls
+## Controls (HIG: `controls`)
 Platforms: iOS, iPadOS, macOS. Not watchOS, tvOS, visionOS. (Added 2024-06.)
 - Button or toggle in Control Center, Lock Screen, Action button. Anatomy: symbol, title, optional value. Lock Screen shows symbol only; Control Center adds title/value at larger sizes; Action button shows symbol/value in Dynamic Island.
 - Only actions worth doing without launching the app. Update on interaction, completion, or push; show in-progress state.
@@ -142,7 +142,7 @@ Platforms: iOS, iPadOS, macOS. Not watchOS, tvOS, visionOS. (Added 2024-06.)
 - Locked: redact title/value (symbol shows off state). Require authentication for security actions.
 - Locked camera capture control (iOS 18+): capture only without unlock; same camera UI as app; explain how to add it.
 
-## App Shortcuts
+## App Shortcuts (HIG: `app-shortcuts`)
 - Max 10 per app; available right after install. Invoked by Siri, Spotlight, Shortcuts, Action button, Apple Pencil squeeze.
 - Prefer App schema domains for common app categories; App Shortcuts for features schemas don't cover.
 - Cover most common important tasks; at most a single optional parameter with predictable values.
@@ -153,7 +153,7 @@ Platforms: iOS, iPadOS, macOS. Not watchOS, tvOS, visionOS. (Added 2024-06.)
 - "App Shortcuts" and the "Shortcuts" app: title case, plural; individual "shortcuts" lowercase.
 - iOS/iPadOS: Spotlight Top Hit/Shortcuts area; SF Symbol or preview image; order by importance.
 
-## Snippets
+## Snippets (HIG: `snippets`)
 - Compact view for App Intents results via Siri, Spotlight, Shortcuts. Types: confirmation (system Cancel plus primary with custom label) and result (single Done). Intent with snippet always shows a result; confirmation optional.
 - Custom view max height 400 pt.
 - Contrast in light and dark; consistent margins; respect text size.
@@ -161,7 +161,7 @@ Platforms: iOS, iPadOS, macOS. Not watchOS, tvOS, visionOS. (Added 2024-06.)
 - Primary label specific ("Order", not "OK"/"Proceed"); default "Continue" (`ConfirmationActionName`).
 - View should convey purpose itself; prefer omitting dialogue text visually (dialogue still spoken).
 
-## Siri
+## Siri (HIG: `siri`)
 - Siri AI (Apple Intelligence, supported devices). Expose actions and content via App Intents (intents, entities); adopt App schema domains; annotate onscreen views with entities; donate to Spotlight index; donate actions.
 - Use familiar terms. Index personally relevant content rather than everything (mail/messaging may justify all).
 - No ads, marketing, or IAP pitches in Siri content. Custom responses only when built-ins fall short.
@@ -169,14 +169,14 @@ Platforms: iOS, iPadOS, macOS. Not watchOS, tvOS, visionOS. (Added 2024-06.)
 - Optional custom properties may not appear in every response.
 - Call it "Siri", no pronouns. Never impersonate Siri or Apple; don't use "Call 911" or "Hey Siri" as phrases. Translate only "Hey" (e.g. "Dis Siri", "Ehi Siri", "Oye Siri"); never "Siri".
 
-## Home Screen quick actions
+## Home Screen quick actions (HIG: `home-screen-quick-actions`)
 iOS, iPadOS only.
 - Provide at least one useful action; four total (app actions).
 - High-value tasks; dynamic changes must be predictable.
 - Succinct title, optional subtitle; no app name; localizable.
 - SF Symbols or Quick Action Icon Template; never emoji.
 
-## App Clips
+## App Clips (HIG: `app-clips`)
 - Fast task or full demo; never require installing the app to finish it. Essential features only; no marketing-only use, no ads, no web views (link to website instead).
 - Linear UI: no tab bars, complex navigation or settings; minimal screens/forms; most relevant screen first; no splash screens or launch waits; all assets included; keep small.
 - Shareable links. Support Apple Pay. Don't require account before value (else Sign in with Apple). Installed app replaces clip: don't force re-login.

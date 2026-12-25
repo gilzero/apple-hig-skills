@@ -1,0 +1,167 @@
+<!-- @file: recipes.html -->
+<!-- @desc: Mise recipe list main screen -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Recipes · Mise</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f2f2f7; --text: #000000; --muted: rgb(60 60 67 / 0.75);
+    --blue: #007aff; --green: #34c759; --separator: rgb(60 60 67 / 0.29);
+    --bar: rgb(249 249 249 / 0.94);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #000000; --surface: #1c1c1e; --text: #ffffff; --muted: rgb(235 235 245 / 0.6); --bar: rgb(22 22 24 / 0.94); --separator: rgb(84 84 88 / 0.6); }
+  }
+  :root[data-theme="dark"] { --bg: #000000; --surface: #1c1c1e; --text: #ffffff; --muted: rgb(235 235 245 / 0.6); --bar: rgb(22 22 24 / 0.94); --separator: rgb(84 84 88 / 0.6); }
+  html { font: -apple-system-body; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); min-height: 100dvh; }
+  a { color: var(--blue); }
+  main { padding: calc(env(safe-area-inset-top) + 60px) max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 72px) max(16px, env(safe-area-inset-left)); max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 0 0 12px; }
+  .toolbar { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 8px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / 0.6); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 8px 32px rgb(0 0 0 / 0.12); }
+  .icon-button { min-width: 44px; min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--text); display: inline-grid; place-items: center; }
+  .icon-button img { width: 22px; height: 22px; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-bottom: 0.5px solid var(--separator); }
+  .row a.title { flex: 1; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+  .row .meta { color: var(--muted); font-size: 0.8125rem; }
+  .badge-ok { background: var(--green); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; padding-bottom: env(safe-area-inset-bottom); background: var(--bar); border-top: 0.5px solid var(--separator); }
+  .tab { flex: 1; min-height: 49px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 0.625rem; color: var(--muted); text-decoration: none; }
+  .tab.active { color: var(--blue); }
+  .tab img { width: 24px; height: 24px; }
+  button, .button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; }
+  .primary { background: #0066d6; color: #fff; font-weight: 600; }
+  .plain { background: none; color: var(--text); }
+  .destructive { background: none; color: #d70015; }
+  .apple-signin { display: flex; align-items: center; gap: 8px; background: #000; color: #fff; font-family: Helvetica, sans-serif; text-transform: uppercase; }
+  dialog { border: 0; border-radius: 14px; padding: 20px; width: min(20rem, 100% - 2rem); color: var(--text); background: var(--surface); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.3); }
+  dialog .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .prompt { width: 270px; text-align: center; background: rgb(245 245 245 / 0.9); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); padding: 20px 0 0; }
+  .prompt h2 { font-size: 1.0625rem; margin: 0 16px 4px; }
+  .prompt p { font-size: 0.8125rem; margin: 0 16px 20px; }
+  .prompt .actions { margin: 0; gap: 0; border-top: 0.5px solid var(--separator); }
+  .prompt .actions button { flex: 1; border-radius: 0; background: none; color: var(--blue); }
+  label { display: block; margin: 16px 0 4px; font-size: 0.9375rem; }
+  input, select { font-size: 1rem; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--separator); background: var(--bg); color: var(--text); }
+  .toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom) + 64px); background: var(--surface); padding: 8px 8px 8px 16px; border-radius: 999px; display: flex; gap: 8px; align-items: center; }
+  :focus-visible { outline: 3px solid #0066d6; outline-offset: 2px; }
+  @media (hover: hover) { .row:hover { background: var(--surface); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (prefers-contrast: more) { :root { --muted: var(--text); --separator: var(--text); } .toolbar { background: var(--bg); border: 1px solid var(--text); } }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <button class="icon-button" id="favorite" aria-label="Add to Favorites"><img src="/icons/sf-symbols/heart.svg" alt=""></button>
+  <button class="icon-button" id="share" aria-label="Share"><img src="/icons/sf-symbols/square.and.arrow.up.svg" alt=""></button>
+  <button class="icon-button" id="open-settings" aria-label="Settings"><img src="/icons/sf-symbols/gearshape.svg" alt=""></button>
+</header>
+
+<main>
+  <h1>Recipes</h1>
+  <ul id="recipes" style="list-style: none; margin: 0; padding: 0">
+    <li class="row" data-id="1"><a class="title" href="/recipes/1">Miso Aubergine</a><span class="badge-ok">Ready</span><span class="meta">35 min</span><button class="destructive" data-delete="1">Delete</button></li>
+    <li class="row" data-id="2"><a class="title" href="/recipes/2">Lemon Orzo</a><span class="meta">20 min</span><button class="destructive" data-delete="2">Delete</button></li>
+    <li class="row" data-id="3"><a class="title" href="/recipes/3">Charred Leeks</a><span class="meta">25 min</span><button class="destructive" data-delete="3">Delete</button></li>
+  </ul>
+  <p><a href="/import">Import recipes from a link</a></p>
+  <button class="button apple-signin" id="apple-signin">
+    <img src="/img/apple-logo-white.svg" width="18" height="18" alt="">
+    Log in with your Apple ID
+  </button>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <a class="tab active" href="/recipes"><img src="/icons/sf-symbols/book.fill.svg" alt="">Recipes</a>
+  <a class="tab" href="/shopping"><img src="/icons/sf-symbols/cart.svg" alt="">Shopping</a>
+  <a class="tab" href="/search"><img src="/icons/sf-symbols/magnifyingglass.svg" alt="">Search</a>
+</nav>
+
+<dialog id="confirm-delete" role="alertdialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete “<span id="confirm-name"></span>”?</h2>
+  <div class="actions"><button class="plain" data-close>Cancel</button><button class="destructive" id="confirm-yes">Delete</button></div>
+</dialog>
+
+<dialog id="notify-prompt" class="prompt" aria-labelledby="notify-title">
+  <h2 id="notify-title">“Mise” Would Like to Send You Notifications</h2>
+  <p>Notifications may include alerts, sounds and icon badges. These can be configured in Settings.</p>
+  <div class="actions"><button data-close>Don’t Allow</button><button id="notify-allow"><b>Allow</b></button></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Settings</h2>
+  <label for="theme">Appearance</label>
+  <select id="theme"><option value="light" selected>Light</option><option value="dark">Dark</option></select>
+  <label for="servings">Default servings</label>
+  <input id="servings" type="number" inputmode="numeric" value="2" min="1">
+  <div class="actions"><button class="primary" data-close>Done</button></div>
+</dialog>
+
+<script>
+  const removed = new Map();
+  const dialogs = { confirm: document.getElementById('confirm-delete'), notify: document.getElementById('notify-prompt'), settings: document.getElementById('settings') };
+  let pendingId = null;
+
+  document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
+  document.getElementById('open-settings').addEventListener('click', () => dialogs.settings.showModal());
+
+  document.getElementById('recipes').addEventListener('click', (event) => {
+    const id = event.target.dataset.delete;
+    if (!id) return;
+    pendingId = id;
+    document.getElementById('confirm-name').textContent = document.querySelector(`[data-id="${id}"] .title`).textContent;
+    dialogs.confirm.showModal();
+  });
+
+  document.getElementById('confirm-yes').addEventListener('click', () => {
+    const row = document.querySelector(`[data-id="${pendingId}"]`);
+    removed.set(pendingId, { row, next: row.nextSibling });
+    row.remove();
+    dialogs.confirm.close();
+    showUndoToast(pendingId);
+  });
+
+  function showUndoToast(id) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = 'Recipe deleted <button class="plain">Undo</button>';
+    toast.querySelector('button').addEventListener('click', () => {
+      const { row, next } = removed.get(id);
+      document.getElementById('recipes').insertBefore(row, next);
+      toast.remove();
+    });
+    document.body.append(toast);
+  }
+
+  document.getElementById('favorite').addEventListener('click', () => {
+    fetch('/api/favorites', { method: 'POST' });
+    navigator.vibrate?.(10);
+  });
+
+  document.getElementById('share').addEventListener('click', () => navigator.share?.({ title: 'Mise', url: location.href }));
+
+  const theme = document.getElementById('theme');
+  theme.value = localStorage.getItem('theme') ?? 'light';
+  document.documentElement.dataset.theme = theme.value;
+  theme.addEventListener('change', () => {
+    localStorage.setItem('theme', theme.value);
+    document.documentElement.dataset.theme = theme.value;
+  });
+
+  document.getElementById('notify-allow').addEventListener('click', async () => {
+    dialogs.notify.close();
+    await Notification.requestPermission();
+  });
+  document.getElementById('apple-signin').addEventListener('click', () => { location.href = '/auth/apple'; });
+  if (localStorage.getItem('visits') === '3') dialogs.notify.showModal();
+  localStorage.setItem('visits', String(Number(localStorage.getItem('visits') ?? 0) + 1));
+</script>
+</body>
+</html>

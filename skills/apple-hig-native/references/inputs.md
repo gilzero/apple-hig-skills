@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Gestures · Keyboards · Pointing devices · Focus and selection · Apple Pencil and Scribble · Action button · Camera Control · Game controls · Gyroscope and accelerometer
 
-## Gestures
+## Gestures (HIG: `gestures`)
 - Never rely on one gesture; support keyboard, voice, Switch Control.
 - Don't use familiar gestures for app-unique actions, nor custom gestures for standard actions.
 - Immediate feedback; indicate when a gesture is unavailable.
@@ -49,7 +49,7 @@ watchOS double tap (watchOS 11+): scrolls lists, advances vertical tabs, trigger
 visionOS: indirect (look and pinch) for UI; direct touch for close objects, infrequent use. Custom gestures need Full Space and hand permission; don't require a specific hand or body position; hand-palm and hand-roll are reserved for system overlays; don't anchor content to hands.
 
 
-## Keyboards
+## Keyboards (HIG: `keyboards`)
 - Support Full Keyboard Access (iOS, iPadOS, macOS, visionOS).
 - iPadOS: keyboard navigation for text fields, text views, sidebars, collections; not for buttons, segmented controls, switches.
 - Don't repurpose standard shortcuts; only if the action is meaningless in your app (e.g., Command-I as Get Info without text editing).
@@ -71,7 +71,7 @@ Standard shortcuts (Cmd, Shift, Opt, Ctrl):
 - System (don't claim): Cmd-Space Spotlight; Opt-Cmd-Space Spotlight results; Ctrl-Cmd-Space special characters; Cmd-Tab / Shift-Cmd-Tab app switch; Shift-Tab reverse navigation; Ctrl-Tab / Ctrl-Shift-Tab next/previous control group; Opt-Cmd-Esc Force Quit; Ctrl-F1 full keyboard access; Ctrl-F2 menu bar; Ctrl-F3 Dock; Ctrl-F4 / Ctrl-Shift-F4 windows; Ctrl-F5 toolbar; Cmd-F5 VoiceOver; Ctrl-F6 / Ctrl-Shift-F6 panels; Ctrl-F7 keyboard access override; F11 desktop; F12 Dashboard; Ctrl-Cmd-Eject restart; Ctrl-Opt-Cmd-Eject shut down; Shift-Cmd-Q / Opt-Shift-Cmd-Q log out; Opt-Cmd-D Dock; Opt-Cmd-8 zoom toggle; Ctrl-Opt-Cmd-8 invert; Opt-Cmd-Equal / Opt-Cmd-Hyphen screen zoom; Ctrl-Opt-Cmd-Comma / Period contrast; Opt-Cmd-Slash font smoothing; Shift-Cmd-3/4 screenshot (add Ctrl for Clipboard); Ctrl-Space / Ctrl-Opt-Space input source; Cmd-Left/Right arrow keyboard layout script.
 - Selection: Shift-arrow extends by character/line; Opt-Shift-arrow by word/paragraph; Shift-Cmd-arrow to line/document boundary; Ctrl-arrow moves focus between cells/values.
 
-## Pointing devices
+## Pointing devices (HIG: `pointing-devices`)
 - Don't redefine systemwide trackpad gestures; same results across pointer, touch, eyes, keyboard (incl. Option-drag).
 - Pointer should reveal auto-hidden controls.
 - iPadOS: pointer doesn't replace touch. Support band selection in custom multi-select views (UIBandSelectionInteraction). Content effects:
@@ -92,7 +92,7 @@ Standard shortcuts (Cmd, Shift, Opt, Ctrl):
   - Tabbed window: tapping anywhere reveals selected tab's close button until pointer resumes; after closing by touch, show it on the new tab.
 - visionOS: focus follows pointer under gaze automatically. Not tvOS/watchOS.
 
-## Focus and selection
+## Focus and selection (HIG: `focus-and-selection`)
 - Use system focus effects; never move focus without user action (exception: focused item disappears during directional navigation; otherwise hide indicator).
 - iPadOS/macOS: support focus for content (list items, text and search fields), not buttons/sliders/toggles. tvOS: every element focusable.
 - Focused list row: white text on accent-color highlight; unfocused selection: standard text on gray.
@@ -101,7 +101,7 @@ Standard shortcuts (Cmd, Shift, Opt, Ctrl):
 - tvOS: five states (unfocused, focused, highlighted, selected, unavailable); larger focused assets without crowding; no pointer.
 - Not on iOS or watchOS.
 
-## Apple Pencil and Scribble
+## Apple Pencil and Scribble (HIG: `apple-pencil-and-scribble`)
 - iPadOS only. Mark immediately on contact, no mode or button. All controls must respond to Pencil.
 - Use tilt, pressure, azimuth, barrel roll; pressure maps to continuous properties.
 - Left- and right-handed layouts; repositionable obscured controls.
@@ -112,14 +112,14 @@ Standard shortcuts (Cmd, Shift, Opt, Ctrl):
 - Scribble: works in all standard text components except password fields; no tap-first in custom fields; offer wherever writing is natural; no autocomplete while writing; hide placeholder on writing start; don't move, resize, or autoscroll the field while writing; give room.
 - PencilKit: disable Dark Mode color adaptation when marking PDFs/photos; compact environment lacks tool-picker undo/redo, so add toolbar buttons and consider three-finger gesture.
 
-## Action button
+## Action button (HIG: `action-button`)
 - iPhone and Apple Watch only. Offer essential functions as App Shortcuts; no "open app" shortcut.
 - Labels: title case, begin with verb, present tense, no articles/prepositions, max three words ("Start Race").
 - Don't repeat system setup tips.
 - iOS: act without leaving context (Live Activities, snippets).
 - watchOS: secondary press advances the primary action (not stop); ideally only one secondary function; Action + side button pauses (except diving).
 
-## Camera Control
+## Camera Control (HIG: `camera-control`)
 - iPhone 16/16 Pro models as stated on the page. Light press opens overlay; light double press shows controls. Sliders and pickers; system zoom and exposure available.
 - SF Symbols only (no custom symbols); symbols don't show state.
 - Short labels; units on slider values (localizedValueFormat); define prominentValues.
@@ -127,7 +127,7 @@ Standard shortcuts (Cmd, Shift, Opt, Ctrl):
 - Enable/disable per mode (can't add/remove at runtime); common controls in the middle; system remembers last used.
 - LockedCameraCapture extension for launch from anywhere.
 
-## Game controls
+## Game controls (HIG: `game-controls`)
 - Support platform default input even with controller support; detect controllers automatically.
 - Touch: prefer direct object gestures over virtual buttons; frequent controls min 44x44 pt, secondary 28x28 pt; avoid Home indicator and Dynamic Island; frequent near thumbs outside movement/camera zones; menus at top.
 - Visible press state plus sound/haptics; action-depicting artwork (not A/X/R1); hide irrelevant controls; merge actions (double tap, hold).
@@ -138,6 +138,6 @@ Standard shortcuts (Cmd, Shift, Opt, Ctrl):
 - Keyboard: single keys first (I, M, Space); prefer Command over Control on Apple keyboards; cluster near WASD; customizable bindings.
 
 
-## Gyroscope and accelerometer
+## Gyroscope and accelerometer (HIG: `gyro-and-accelerometer`)
 - Use motion data only for tangible benefit; provide a purpose string.
 - Outside gameplay, don't use motion for direct UI manipulation.

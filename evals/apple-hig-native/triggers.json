@@ -1,0 +1,90 @@
+[
+  {
+    "query": "our habit tracker ships on iphone + ipad and now we want a mac version too. swiftui. should the tabs turn into a sidebar on the mac or do we keep the tab bar?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you look over SettingsView.swift before I submit to App Review? I'm worried the delete account flow and the permission prompts will get rejected",
+    "should_trigger": true
+  },
+  {
+    "query": "need to support the foldable iphone in our UIKit app, right now everything keys off UIDevice.current.userInterfaceIdiom and it looks wrong when the phone is open",
+    "should_trigger": true
+  },
+  {
+    "query": "where should search live in an iOS 27 app, top of the list, the tab bar, or a toolbar item? we have 4 tabs already",
+    "should_trigger": true
+  },
+  {
+    "query": "designing the apple watch companion + complication for a running app, what stays on the phone and what goes on the wrist",
+    "should_trigger": true
+  },
+  {
+    "query": "my designer wants a custom blurred nav bar with our brand purple behind the title. is that still ok with liquid glass or will it look dated",
+    "should_trigger": true
+  },
+  {
+    "query": "is it fine to show an alert that says 'Error' with Yes / No buttons when a sync fails? writing the copy for our AppKit app now",
+    "should_trigger": true
+  },
+  {
+    "query": "add a Live Activity and a lock screen widget for delivery tracking, what sizes and what content should each one show",
+    "should_trigger": true
+  },
+  {
+    "query": "port this iPad layout to macOS: what goes in the menu bar, which shortcuts are expected, and how should the windows behave",
+    "should_trigger": true
+  },
+  {
+    "query": "our text gets cut off when people turn on the largest accessibility text size in the swiftui list rows. what's the right way to handle it",
+    "should_trigger": true
+  },
+  {
+    "query": "make this screen feel more native, it looks like a web page inside an app (it's SwiftUI, List + custom buttons)",
+    "should_trigger": true
+  },
+  {
+    "query": "do we need the Sign in with Apple button if we offer Google login in the iOS app, and can I restyle it to match our other buttons",
+    "should_trigger": true
+  },
+  {
+    "query": "make my SvelteKit dashboard feel like a native iOS app on iPhone, bottom tab bar, sheets, the notch handled",
+    "should_trigger": false
+  },
+  {
+    "query": "we're building the Android version in Jetpack Compose, which Material 3 navigation component should replace our bottom tabs on tablets",
+    "should_trigger": false
+  },
+  {
+    "query": "write a fastlane-free release script that archives the Xcode project and uploads to TestFlight with the App Store Connect API key",
+    "should_trigger": false
+  },
+  {
+    "query": "Flutter app: how do I theme CupertinoNavigationBar so it matches our brand color on both platforms",
+    "should_trigger": false
+  },
+  {
+    "query": "my SwiftData @Query is refetching on every view update and the list stutters, how do I debug the performance",
+    "should_trigger": false
+  },
+  {
+    "query": "convert this React Native StyleSheet to NativeWind classes and keep the spacing identical",
+    "should_trigger": false
+  },
+  {
+    "query": "Xcode says 'Cannot find type ArrangementView in scope' even though the deployment target is iOS 27, is my SDK install broken",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Swift package that parses GPX files, with unit tests, no UI",
+    "should_trigger": false
+  },
+  {
+    "query": "design a landing page for our iOS app with App Store badge, screenshots carousel and pricing table in Tailwind",
+    "should_trigger": false
+  },
+  {
+    "query": "set up push notification certificates and the APNs key for our backend in Node, tokens keep coming back as BadDeviceToken",
+    "should_trigger": false
+  }
+]

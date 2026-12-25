@@ -1,0 +1,90 @@
+[
+  {
+    "query": "make my sveltekit dashboard feel like a native ios app on iphone: bottom tab bar, sheets instead of modals, and it has to handle the notch",
+    "should_trigger": true
+  },
+  {
+    "query": "our PWA gets added to the home screen a lot but there's a white bar behind the status bar and the bottom nav sits under the home indicator. fix the css",
+    "should_trigger": true
+  },
+  {
+    "query": "review this page against Apple's HIG, most of our users are on iPhones and it should feel like a proper iOS app (plain html + css)",
+    "should_trigger": true
+  },
+  {
+    "query": "I want apple-style frosted glass headers on my React site without wrecking text contrast in dark mode",
+    "should_trigger": true
+  },
+  {
+    "query": "inputs zoom the whole page when you tap them in mobile safari, and our text ignores the iphone text size setting. tailwind project",
+    "should_trigger": true
+  },
+  {
+    "query": "this web view gets embedded in our iOS app and it looks like a website pasted in. make it match the native screens around it",
+    "should_trigger": true
+  },
+  {
+    "query": "adding Sign in with Apple and Apple Pay to our checkout page, what are the rules for how the buttons can look on the web",
+    "should_trigger": true
+  },
+  {
+    "query": "build a recipe app shell in a single index.html that feels native on iphone and still works on desktop safari",
+    "should_trigger": true
+  },
+  {
+    "query": "is it ok to use SF Pro and SF Symbols on our marketing site so it matches the app? vue + vite",
+    "should_trigger": true
+  },
+  {
+    "query": "port apple's system colors and type scale into our tailwind theme, with dark mode and increased contrast variants",
+    "should_trigger": true
+  },
+  {
+    "query": "we want an iOS-like action sheet for delete on mobile web and a popover on desktop, what's the right markup",
+    "should_trigger": true
+  },
+  {
+    "query": "make the settings page of our web app look like iOS grouped lists, toggles and all, and keep it accessible",
+    "should_trigger": true
+  },
+  {
+    "query": "design the navigation for a habit tracker in SwiftUI that ships on iPhone, iPad, Mac and Apple Watch",
+    "should_trigger": false
+  },
+  {
+    "query": "restyle our React app with Material Design 3, dynamic color, and the new expressive motion",
+    "should_trigger": false
+  },
+  {
+    "query": "review RootView.swift against the HIG before App Review, it targets iOS 27 and iPhone Duo",
+    "should_trigger": false
+  },
+  {
+    "query": "our Next.js API route returns 500 when the Stripe webhook signature check fails, help me debug it",
+    "should_trigger": false
+  },
+  {
+    "query": "add a Windows 11 Fluent look to this Electron app: mica background, segoe icons, rounded corners",
+    "should_trigger": false
+  },
+  {
+    "query": "write Playwright tests for the checkout flow, including the mobile viewport",
+    "should_trigger": false
+  },
+  {
+    "query": "set up the Apple Pay merchant identity certificate and domain verification file on our server",
+    "should_trigger": false
+  },
+  {
+    "query": "convert this Figma file to daisyUI components, keep our existing brand theme",
+    "should_trigger": false
+  },
+  {
+    "query": "why is my css grid overflowing on small screens, here's the template-columns line",
+    "should_trigger": false
+  },
+  {
+    "query": "audit this page for WCAG 2.2 AA and give me a formal conformance report with success criteria numbers",
+    "should_trigger": false
+  }
+]

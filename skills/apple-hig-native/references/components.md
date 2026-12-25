@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons · Pull-down buttons · Popovers · Lists and tables · Collections · Text fields · Text views · Toggles · Pickers · Segmented controls · Sliders · Steppers · Progress indicators · Page controls · Labels · Disclosure controls · Boxes · Gauges · Charts · Activity views · Image views · Web views · Status bars · Color wells · Edit menus · Virtual keyboards
 
-## Alerts
+## Alerts (HIG: `alerts`)
 - Use sparingly, only for critical, actionable information. Don't use for info only, for common undoable actions (even destructive ones), or at app launch. Do alert for uncommon, irreversible destructive actions.
 - For choices tied to an intentional action, use an action sheet, not an alert.
 - Content: title, optional informative text, **up to three buttons**. Text field allowed on iOS/iPadOS/macOS/visionOS, only if input is needed to resolve (secure field for passwords).
@@ -19,7 +19,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: app icon shown automatically (replaceable); optional suppression checkbox, accessory view (`accessoryView`), Help button. Use `exclamationmark.triangle` sparingly (unexpected data loss); not for save or empty trash.
 - visionOS: accessory view max height 154 pt, 16 pt corner radius.
 
-## Action sheets
+## Action sheets (HIG: `action-sheets`)
 - Use for choices related to an action the person initiated. Use sparingly. Not a menu (menus are deliberately revealed); not an alert.
 - SwiftUI: confirmation dialog presentation modifier; UIKit: `UIAlertController.Style.actionSheet`.
 - Title fits one line; message only if necessary.
@@ -28,7 +28,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - watchOS: **max four buttons including Cancel** (at most three others). Styles: Default, Destructive, Cancel.
 - Not supported in visionOS.
 
-## Menus
+## Menus (HIG: `menus`)
 - Labels: verb/verb phrase for actions; **title-style capitalization**; drop articles (a, an, the).
 - Append ellipsis (…) when more input or choices are needed before the action completes.
 - Unavailable items dimmed (not hidden). A menu or submenu whose items are all unavailable must still open.
@@ -40,7 +40,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - visionOS: small or large only; open near the controlled content; prefer `subtle` breakthrough effect over `prominent`/`none` (Dec 2025).
 - In-game menus: use platform default interaction; ensure legible, tappable size.
 
-## Context menus
+## Context menus (HIG: `context-menus`)
 - Quick access to the most relevant commands for an item; not advanced/rare ones. Keep short. Support consistently across the app.
 - **Every item must also be available in the main UI** (macOS: menu bar).
 - Submenus: one level, descriptive title. Separators: no more than about **three groups**.
@@ -54,13 +54,13 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - visionOS: consider instead of panel/inspector; don't exceed window height.
 - Not supported in watchOS.
 
-## Pop-up buttons
+## Pop-up buttons (HIG: `pop-up-buttons`)
 - Flat list of **mutually exclusive** options or states. Use a pull-down button instead for actions, multiple selection, or submenus.
 - Provide a useful default (the most likely). Make options predictable (introductory label or descriptive button label). Optional "Custom" item and explanatory text below the list.
 - iPadOS: in popovers/modals, consider instead of a disclosure-indicator drill-in for small option sets.
 - Not supported in tvOS or watchOS.
 
-## Pull-down buttons
+## Pull-down buttons (HIG: `pull-down-buttons`)
 - Commands/items directly related to the button (Add, Sort, Back history). Mutually exclusive non-command choices: pop-up button.
 - Don't hide all of a view's primary actions in one.
 - **Minimum three items**; for 1–2 use buttons or toggles. Avoid very long lists.
@@ -69,7 +69,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - iOS/iPadOS: a "More" (ellipsis) button saves space but hurts discoverability. Can also open on touch and hold.
 - Not supported in tvOS or watchOS.
 
-## Popovers
+## Popovers (HIG: `popovers`)
 - Transient; a small amount of information or a few related tasks. Never for warnings (use an alert).
 - Arrow points at the source; don't cover the source or essential content.
 - Close/Cancel/Done button only for confirmation or guidance (save vs discard). Otherwise dismiss on outside tap or selection; stay open for multiple selection.
@@ -80,7 +80,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: may be detachable into a panel; change appearance minimally.
 - Not supported in tvOS or watchOS.
 
-## Lists and tables
+## Lists and tables (HIG: `lists-and-tables`)
 - Best for text. Widely varying item sizes or many images: collection. Hierarchy on macOS: outline view.
 - Allow reordering where useful. iOS/iPadOS require edit mode to select table items.
 - Selection feedback: navigation lists keep the row highlighted; option lists highlight briefly then show a checkmark.
@@ -92,13 +92,13 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - tvOS: focused rows grow and round; don't add your own corner masks to images.
 - watchOS: limit rows (offer "view more"); keep detail views non-scrolling to support vertical page-based navigation.
 
-## Collections
+## Collections (HIG: `collections`)
 - Image-based content in standard row or grid layouts; avoid custom layouts. Text belongs in a table.
 - Adequate padding; default gestures tap (select), touch and hold (edit), swipe (scroll). Animate insert/delete/reorder.
 - iOS/iPadOS: avoid changing layout while people are interacting unless they asked for it.
 - Not supported in watchOS.
 
-## Text fields
+## Text fields (HIG: `text-fields`)
 - Small, specific input; larger text: text view.
 - Placeholder hint **plus** a separate label (placeholder disappears).
 - **Always use a secure field (`SecureField`) for sensitive data.**
@@ -111,12 +111,12 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: text + choice list = combo box.
 - tvOS/watchOS: minimize text entry; watchOS prefer lists.
 
-## Text views
+## Text views (HIG: `text-views`)
 - Multiline, styled, optionally editable; small static text: label; small editable: text field.
 - Default leading alignment, system label color. Support Dynamic Type; test with bold text. Make useful text (errors, serials, IPs) selectable.
 - iOS/iPadOS: matching keyboard type. tvOS: editable text uses text fields.
 
-## Toggles
+## Toggles (HIG: `toggles`)
 - Only two opposing states; a list of choices: pop-up button.
 - Make state differences obvious; **never color alone**.
 - iOS/iPadOS: **switch style only in a list row** (no extra label). Outside lists use a toggle button (icon plus background change; no explanatory label; `changesSelectionAsPrimaryAction`). Default green switch; change only if needed, keeping contrast.
@@ -125,7 +125,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
   - Checkbox: title on trailing side; on/off/mixed (dash, `allowsMixedState`); use for hierarchies with leading alignment and indentation; parent shows mixed when children differ. Group label baseline aligned with first checkbox.
   - Radio: mutually exclusive, typically **2–5**; more than about five: pop-up button. Multiple selection: checkboxes. Single on/off: checkbox. Consistent horizontal spacing based on longest label.
 
-## Pickers
+## Pickers (HIG: `pickers`)
 - Medium-to-long lists. Short list: pull-down button. Very large: list/table (with index).
 - Predictable, logical order (e.g. alphabetical). Show in context (below/near the field, bottom of window, or popover); don't switch views.
 - Minute interval must divide evenly into 60 (default 0–59).
@@ -133,7 +133,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: textual (compact, specific entry) or graphical (calendar browsing, ranges, clock). `NSDatePicker`.
 - watchOS: Digital Crown, wheels style; long lists use `navigationLink` style.
 
-## Segmented controls
+## Segmented controls (HIG: `segmented-controls`)
 - 2+ equal-width segments; single choice (macOS also multiple), or momentary action buttons.
 - Don't mix selection and actions in one control.
 - Max about **5–7 segments** wide, about **5 on iPhone**.
@@ -143,7 +143,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - tvOS: prefer split view for filtering; segments select on focus, keep other focusables away.
 - Not supported in watchOS.
 
-## Sliders
+## Sliders (HIG: `sliders`)
 - Minimum leading (or bottom), maximum trailing (or top).
 - Wide ranges: add text field and stepper.
 - iOS/iPadOS: **don't use a slider for audio volume**; use a volume view.
@@ -151,13 +151,13 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - visionOS: prefer horizontal. watchOS: stepped or continuous with +/- buttons; custom glyphs if needed.
 - Not supported in tvOS.
 
-## Steppers
+## Steppers (HIG: `steppers`)
 - Shows no value itself; make the affected value obvious (adjacent field).
 - Large value changes: add a text field.
 - macOS: consider Shift-click for bigger steps (e.g. 10x).
 - Not supported in watchOS or tvOS.
 
-## Progress indicators
+## Progress indicators (HIG: `progress-indicators`)
 - Prefer determinate. Report accurately; even pacing (avoid 90% fast then slow last 10%). Keep moving; explain stalls.
 - Switch indeterminate to determinate when duration is known. **Don't switch from circular to bar.**
 - Bars fill leading to trailing; circular fill clockwise. `ProgressView`.
@@ -167,7 +167,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: indeterminate bar or spinner; spinner for background or tight spaces; don't label spinners.
 - watchOS: white by default; tint allowed.
 
-## Page controls
+## Page controls (HIG: `page-controls`)
 - Ordered flat list of peer pages; not hierarchy (use sidebar/split view). **Center at bottom.**
 - Avoid more than about **10 dots** (use a grid).
 - No more than **two different indicator images**; simple (no text, negative space, inner lines); don't color indicators.
@@ -176,30 +176,30 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - watchOS: bottom (horizontal) or beside Digital Crown (vertical tab view); prefer vertical pagination; ideally one screen per page, variable-height pages after fixed ones.
 - Not supported in macOS.
 
-## Labels
+## Labels (HIG: `labels`)
 - Uneditable small text. Prefer system fonts and Dynamic Type. SwiftUI `Label`, `Text`; macOS `NSTextField` `isEditable`.
 - Importance via system colors: `label`, `secondaryLabel`, `tertiaryLabel` (unavailable), `quaternaryLabel` (watermark); macOS `labelColor`, `secondaryLabelColor`, `tertiaryLabelColor`, `quaternaryLabelColor`.
 - Make useful text (errors, location, IP) selectable.
 - watchOS: use system date/timer text components (auto-fit and auto-update), also in complications.
 
-## Disclosure controls
+## Disclosure controls (HIG: `disclosure-controls`)
 - Frequent controls visible; advanced hidden by default.
 - Triangle: points inward from leading edge when closed, down when open; descriptive label ("Advanced Options").
 - Disclosure button: points down when closed, up when open; near what it reveals; **max one per view**.
 - iOS/iPadOS/visionOS: SwiftUI `DisclosureGroup`. Not supported in tvOS or watchOS.
 
-## Boxes
+## Boxes (HIG: `boxes`)
 - Group related content; keep small relative to container; avoid nested boxes (use padding/alignment).
 - Title: sentence case, no end punctuation (settings pane: append colon).
 - iOS/iPadOS use secondary/tertiary background colors; macOS title above. Not in tvOS or watchOS.
 
-## Gauges
+## Gauges (HIG: `gauges`)
 - Value in a range: circular or linear; standard (indicator) or capacity (fill); accessory variants mimic complications (iOS Lock Screen widgets).
 - Succinct labels for value and both endpoints (VoiceOver reads visible labels). Gradient can convey meaning.
 - macOS level indicators: capacity (continuous for large ranges; discrete segments fill fully only; green default, change at thresholds or tiered), rating, relevance (rare).
 - Not supported in tvOS.
 
-## Charts
+## Charts (HIG: `charts`)
 - Swift Charts. Bars compare/sum; lines show trends; points show distribution/outliers; combine when clearer.
 - Fixed axis range for meaningful bounds (battery 0–100%), dynamic otherwise. Bar charts often start at zero; don't force zero where it hides differences (heart rate). Familiar tick steps (0, 5, 10 not 1, 6, 11). Restrained grid lines.
 - Descriptive titles; summarize the main message in text. Data is most prominent. Compact: maximize plot width; short Y labels.
@@ -209,29 +209,29 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - Align leading edge with other views (Y axis may go trailing).
 - watchOS: avoid complex interaction.
 
-## Activity views
+## Activity views (HIG: `activity-views`)
 - iOS, iPadOS, visionOS; sheet or popover. Open it with the **Share button**; don't offer an alternative.
 - Don't duplicate system actions (e.g. Print); similar custom actions get distinct titles ("Print Transaction").
 - Custom action: SF Symbol or icon centered in about **70x70 px**; short verb title, no company/product name. Exclude inapplicable tasks (can't reorder system ones).
 - Extensions: share extensions prefer system composition view; action extensions show app name; few steps; **no extra modal over extension** (alert OK); continue long work in background with status in main app; don't notify merely on completion.
 - macOS has no activity view but supports share/action extensions (toolbar Share button, context menu, hover, Finder quick action). Not supported in macOS, tvOS, watchOS.
 
-## Image views
+## Image views (HIG: `image-views`)
 - Display only; clickable image = system button (macOS image button). Icons: use symbols/interface icons instead.
 - Ensure contrast for text over images (shadow or background layer). Same size for animation frames.
 - macOS editable: image well (copy, paste, drag, Delete). watchOS: animate with SwiftUI (or `WKImageAnimatable`).
 
-## Web views
+## Web views (HIG: `web-views`)
 - Enable back/forward (off by default) with controls when multi-page. **Don't build a browser.** Not supported in tvOS or watchOS.
 
-## Status bars
+## Status bars (HIG: `status-bars`)
 - Keep legible over scrolled content: use a scroll edge effect (`ScrollEdgeEffectStyle`, `UIScrollEdgeEffect`); don't imply content behind is interactive.
 - May hide temporarily for full-screen media; never permanently; restore with a simple gesture (tap).
 
-## Color wells
+## Color wells (HIG: `color-wells`)
 - Prefer the system color picker. macOS: highlight when active; drag and drop colors. Not in tvOS or watchOS.
 
-## Edit menus
+## Edit menus (HIG: `edit-menus`)
 - iOS: horizontal compact bar on touch and hold/double-tap; chevron expands. iPadOS: compact for touch, vertical context menu for keyboard/pointer; design for both. macOS: context menu + Edit menu. visionOS: bar or context menu.
 - Prefer the system menu (`UIResponderStandardEditActions`) and system gestures.
 - Remove or dim inapplicable commands (no Copy/Cut without selection; no Paste with empty clipboard).
@@ -240,7 +240,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - Can reposition (not reshape) the menu to avoid covering content.
 - Not supported in tvOS or watchOS.
 
-## Virtual keyboards
+## Virtual keyboards (HIG: `virtual-keyboards`)
 - Match keyboard to content: `keyboardType(_:)`, `textContentType(_:)`, `UIKeyboardType`, `UITextContentType`. Types: ASCII capable, ASCII capable number pad, Decimal pad, Default, Email address, Name phone pad, Number pad, Numbers and punctuation, Phone pad, Twitter, URL, Web search. No keyboard shortcuts.
 - Customize Return key if clearer (`submitLabel(_:)`, `UIReturnKeyType`).
 - Custom input view (in-app): must make sense; play standard key click (`playInputClick()`).

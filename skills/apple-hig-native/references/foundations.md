@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: The eight principles · Two layers · Layout and adaptivity · Materials and Liquid Glass · Color · Dark Mode · Typography · Motion · Accessibility numbers
 
-## The eight principles
+## The eight principles (HIG: `design-principles`)
 
 The 2026 HIG opens with eight principles. Use them to settle trade-offs, and name the one you are applying when you explain a design decision.
 
@@ -19,7 +19,7 @@ The 2026 HIG opens with eight principles. Use them to settle trade-offs, and nam
 | Craft | Care about detail; stay current | Stale pre-Liquid Glass bars, misaligned radii |
 | Delight | Know the feeling; don't decorate | Animation that slows a frequent action |
 
-## Two layers
+## Two layers (HIG: `materials`, `layout`)
 
 Every screen has a content layer and a control layer. Content (lists, media, text, the app's background) fills the whole window. Controls and navigation (tab bars, toolbars, sidebars, sheets, menus) float above it in Liquid Glass. Most HIG rules about bars, color and materials follow from keeping these two layers distinct:
 
@@ -27,7 +27,7 @@ Every screen has a content layer and a control layer. Content (lists, media, tex
 - Glass belongs to the control layer only. Structure inside the content layer uses standard materials and background colors.
 - Brand color lives mostly in content, where it scrolls beneath the glass. Controls stay monochrome except the one primary action.
 
-## Layout and adaptivity
+## Layout and adaptivity (HIG: `layout`)
 
 - Decide layout from the space available (size classes, container size), never from device type or orientation. An iPhone app can be resized freely in iPhone Mirroring; an iPad or Mac window can be any shape; iPhone Duo changes size as it opens.
 - Size classes on iOS and iPadOS: horizontal and vertical, each compact or regular. Consider every combination. A layout made only for compact portrait wastes a regular-width window; one made only for landscape iPhone (regular width, compact height) wastes height on iPad.
@@ -42,7 +42,7 @@ Every screen has a content layer and a control layer. Content (lists, media, tex
 - macOS: nothing critical at the bottom edge of a window (people park windows half off-screen); keep content clear of the camera housing.
 - watchOS: at most three glyph buttons or two text buttons side by side; prefer full-width buttons.
 
-## Materials and Liquid Glass
+## Materials and Liquid Glass (HIG: `materials`)
 
 - Liquid Glass is the material of the control layer on every platform. Standard components adopt it automatically. Do not put it in the content layer; the one exception is the transient interactive part of a control such as a slider thumb or toggle while it is being used.
 - Apply glass to custom controls sparingly, only for the most important functional elements.
@@ -54,7 +54,7 @@ Every screen has a content layer and a control layer. Content (lists, media, tex
 - People can change how glass looks (system look preference, Reduce Transparency, Increase Contrast), so never depend on a particular translucency.
 - watchOS: keep the default material background on full-screen modal sheets.
 
-## Color
+## Color (HIG: `color`)
 
 - One meaning per color. If the accent color marks interactive elements, do not use it for static text.
 - Every custom color needs four values: light, dark, and an increased-contrast version of each. Provide light and dark even in a single-appearance app, because glass adapts to both.
@@ -91,7 +91,7 @@ Current system colors (light / dark / increased-contrast light / increased-contr
 | Gray 5 | #E5E5EA | #2C2C2E | #D8D8DC | #363638 |
 | Gray 6 | #F2F2F7 | #1C1C1E | #EBEBF0 | #242426 |
 
-## Dark Mode
+## Dark Mode (HIG: `dark-mode`)
 
 - Follow the system setting. Do not add an app-level appearance switch. A permanently dark interface is acceptable only for immersive media.
 - Dark colors are not inversions. Use semantic colors, or Color Set assets with light and dark variants.
@@ -101,7 +101,7 @@ Current system colors (light / dark / increased-contrast light / increased-contr
 - macOS: give neutral-state custom component backgrounds some transparency so desktop tinting shows through; none in colored states.
 - watchOS and visionOS have no Dark Mode setting.
 
-## Typography
+## Typography (HIG: `typography`)
 
 Default and minimum text size:
 
@@ -140,7 +140,7 @@ Text styles at the default size (size/leading, weight; emphasized weight in pare
 
 Dynamic Type range on iOS: Body runs from 14 (xSmall) to 23 (xxxLarge), then 28, 33, 40, 47, 53 at the five accessibility sizes (AX1–AX5). Large Title runs 31 to 40, then up to 60. Design for the layout at AX5, not just the default. The full tables, and tracking values for mockups, are on the `typography` page.
 
-## Motion
+## Motion (HIG: `motion`)
 
 - Motion must have a purpose: status, feedback, instruction. No motion for its own sake, and none on interactions people repeat often.
 - Feedback motion is brief and precise, and follows the gesture's direction (what slides down dismisses by sliding up, not sideways).
@@ -151,7 +151,7 @@ Dynamic Type range on iOS: Body runs from 14 (xSmall) to 23 (xxxLarge), then 28,
 - Games: hold a steady 30–60 fps by default on each platform.
 - watchOS: layout and appearance animations have built-in easing that cannot be removed.
 
-## Accessibility numbers
+## Accessibility numbers (HIG: `accessibility`)
 
 Control size (hit region, not necessarily the drawn shape):
 

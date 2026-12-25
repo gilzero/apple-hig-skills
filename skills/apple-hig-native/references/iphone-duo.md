@@ -4,7 +4,7 @@ iPhone Duo is the folding iPhone introduced with iOS 27: an outer display used c
 
 It is still an iPhone. Everything in the iOS guidance applies. An app built from standard components that already resizes adapts to every pose with little work.
 
-## What is different
+## What is different (HIG: `designing-for-iphone-duo`)
 
 | | Outer display (closed) | Inner display (open) |
 |---|---|---|
@@ -15,7 +15,7 @@ It is still an iPhone. Everything in the iOS guidance applies. An app built from
 
 Poses: closed, fully open, partly folded like a book, set down on a surface, standing on its edges. Do not design a layout per pose. A compact-width layout and a regular-width layout, driven by size classes, cover all of them.
 
-## Rules
+## Rules (HIG: `designing-for-iphone-duo`)
 
 Resizing
 - Build to resize. Between two displays, the poses and Split View multitasking, the app appears at many sizes. Use size classes, layout margins and safe area insets. No fixed widths, no display-specific checks.
@@ -31,7 +31,7 @@ Reserved regions
 
 Containers
 - `NavigationSplitView` / `UISplitViewController`: expanded on the inner display, collapsed to one pane on the outer.
-- `ArrangementView` (SwiftUI) / `UIArrangementViewController` (UIKit) holds a primary and a secondary view and arranges them by size, orientation and reserved regions. In the Xcode 27.3 SDK `ArrangementView` is available from OS 27.1, not 27.0 (checked December 2026), so set the deployment target or an availability fallback to match, and check the other Duo APIs the same way.
+- `ArrangementView` (SwiftUI) / `UIArrangementViewController` (UIKit) holds a primary and a secondary view and arranges them by size, orientation and reserved regions. In the Xcode 27.3 SDK (checked December 2026) `ArrangementView`, `ReservedRegion` and `ToolbarVerticalCompressionBehavior` are available from OS 27.1, not 27.0, while `ToolbarItemVisibilityPriority` and `ToolbarOverflowMenu` are in 27.0. Set the deployment target or an availability fallback to match.
 - The inner display is regular width but the device idiom is still phone. Code that picks a layout from `userInterfaceIdiom` gives the open Duo the compact iPhone layout, or hides iPad-only features from it; size classes get it right.
   - Split arrangement: side by side when wider than tall, stacked when taller than wide. Use where you would have written an `HStack` or `VStack` of two panes. You can limit the axes.
   - Overlay arrangement: primary over secondary; when partly folded each takes a side. Use where you would have written a `ZStack`. The secondary can be collapsed.

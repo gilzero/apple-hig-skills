@@ -4,7 +4,7 @@ How the HIG's structure rules translate to HTML and CSS. The rules are Apple's (
 
 Contents: Page shell · Size classes as width queries · Tab bar · Sidebar and split view · Toolbar · Scroll edge effect · Search · Sheets · Alerts and confirmation · Menus and popovers · Buttons · Lists
 
-## Page shell
+## Page shell (HIG: `layout`)
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -28,7 +28,7 @@ Contents: Page shell · Size classes as width queries · Tab bar · Sidebar and 
 - Use `dvh`, not `vh`, so the layout follows the browser chrome as it collapses. Pin bottom controls with the safe area, and keep them above the on-screen keyboard (see `apple-on-the-web.md`).
 - Constrain reading width (about 60–75 characters) and center it; do not stretch a single column across a wide window. Use the extra width for another column.
 
-## Size classes as width queries
+## Size classes as width queries (HIG: `layout`)
 
 The HIG's rule is to lay out from the space available, not from the device. On the web that means width queries, and never user-agent sniffing. A window on a Mac can be phone-narrow; a phone in landscape or a foldable can be wide.
 
@@ -50,7 +50,7 @@ The HIG's rule is to lay out from the space available, not from the device. On t
 
 Routing: every screen is a URL (History API, or hash routes in a single file). The in-page Back control calls the same navigation as the browser's back button when there is history, and goes to the parent screen when the page was opened by a deep link. After deleting the item being shown, replace the URL with the parent's so Back does not return to a dead page. On a route change move focus to the new screen's heading.
 
-## Tab bar
+## Tab bar (HIG: `tab-bars`)
 
 Top-level navigation between a few peer sections. Compact width: floating at the bottom. Regular width: at the top, or converted to a sidebar.
 
@@ -90,7 +90,7 @@ Rules that carry over unchanged:
 - Badges only for things that need attention, with an accessible name ("Inbox, 3 unread").
 - Keep the bar monochrome when the content is colorful.
 
-## Sidebar and split view
+## Sidebar and split view (HIG: `sidebars`, `split-views`)
 
 For regular width, apps with many sections or user collections, and list-detail hierarchies.
 
@@ -113,7 +113,7 @@ For regular width, apps with many sections or user collections, and list-detail 
 - Use `<nav>` with a label; group with headings or `<details>` for collapsible groups.
 - The same component can be a bottom tab bar in compact width and a sidebar in regular width; drive both from one list of sections.
 
-## Toolbar
+## Toolbar (HIG: `toolbars`)
 
 Title, navigation and actions for the current view. It floats at the top; on compact width a second group may float at the bottom.
 
@@ -139,7 +139,7 @@ Title, navigation and actions for the current view. It floats at the top; on com
 - When the bar narrows, move center items into the More menu in a defined order; never let them wrap or clip.
 - Hide bars only for immersive content, and bring them back on tap or pointer movement.
 
-## Scroll edge effect
+## Scroll edge effect (HIG: `scroll-views`)
 
 Under Liquid Glass, bars have no solid background. Content fades and blurs as it passes beneath them so the controls stay legible. `assets/hig.css` has the recipe as `.hig-scroll-edge`: a fixed, non-interactive strip behind the bar and above the content.
 
@@ -150,10 +150,10 @@ Under Liquid Glass, bars have no solid background. Content fades and blurs as it
 - Use it only where content scrolls behind floating controls; it is not decoration.
 - One per scrolling pane. In a split view each pane that scrolls on its own gets its own (`position: sticky` inside the pane), at the same height.
 - Use the `hard` variant when the bar shows a text title or many controls; the soft default suits a bar of a few glass buttons.
-- With Reduce Transparency it becomes a solid background with a separator line; the recipe handles this.
+- With Reduce Transparency it becomes a solid background with a separator line; the recipe handles this in browsers that report the setting. Safari does not (checked December 2026), so the bar must be readable as it is, and the recipe also makes it near solid under Increase Contrast.
 - Large title: put the title in the content as an `<h1>` and show the small title in the bar once the `<h1>` has scrolled under it (an `IntersectionObserver` on the heading).
 
-## Search
+## Search (HIG: `search-fields`, `searching`)
 
 - Placeholder says what can be searched ("Search recipes"). Use `<input type="search">` inside `<search>` or `role="search"`, with `enterkeyhint="search"`.
 - Search as people type, show recent searches (with a way to clear them) and suggestions, most relevant results first, grouped.
@@ -162,7 +162,7 @@ Under Liquid Glass, bars have no solid background. Content fades and blurs as it
 - Do not focus the field automatically on touch devices unless search is all the screen does: focusing raises the keyboard and hides half the page.
 - Command-F belongs to the browser. Offer `/` or Command-K for app search and do not intercept the browser's own shortcuts.
 
-## Sheets
+## Sheets (HIG: `sheets`)
 
 A scoped task tied to the current context: a form, a picker, a share dialog. Use `<dialog>`.
 
@@ -194,13 +194,13 @@ A scoped task tied to the current context: a form, a picker, a share dialog. Use
 - Backdrop click: a click whose target is the `<dialog>` itself and whose point lies outside its bounding box.
 - The one overlay allowed above a sheet is an alert, such as the unsaved-changes prompt.
 - Cancel on the leading side, the confirming action on the trailing side, title between. A confirming button always comes with Cancel or Back. Never Cancel, Back and Done all at once.
-- One sheet at a time. If a sheet needs another, close the first.
+- One sheet at a time. If a sheet leads to another, close the first.
 - In compact width it rises from the bottom; a partial-height (medium) sheet is right for short content and can expand. Show a grabber if it resizes, and make the grabber a real button so it works without dragging. In regular width it becomes a centered card.
 - Dismiss by Cancel, Escape, backdrop click and, on touch, swipe down. If there are unsaved changes, any of those asks first ("Discard Changes" / "Keep Editing").
 - Long or immersive flows get a full page, not a sheet.
 - A nonmodal sheet (a formatting palette beside the content) uses `show()` or the `popover` attribute and must not block the page.
 
-## Alerts and confirmation
+## Alerts and confirmation (HIG: `alerts`, `action-sheets`)
 
 Use `<dialog role="alertdialog">` with `showModal()`. Never `window.alert()` or `confirm()` in a designed app, and never style a dialog to imitate a system permission prompt.
 
@@ -215,7 +215,7 @@ Use `<dialog role="alertdialog">` with `showModal()`. Never `window.alert()` or 
 - Which to use for delete: if it can be undone, do it at once and offer Undo, with no confirmation. If it cannot be undone and the person chose it deliberately from a clear Delete control, confirm with an action sheet naming the item. Use an alert when the loss is unexpected or larger than the action suggests (deleting an account, discarding unsaved work).
 - Undo and other status messages: `role="status"`, placed above the bottom bar, one at a time, with a real Undo button. Keep it at least several seconds, pause the timer while it is hovered or focused, and never use one for an error the person must act on; errors stay next to the problem until fixed.
 
-## Menus and popovers
+## Menus and popovers (HIG: `menus`, `context-menus`, `popovers`, `pull-down-buttons`, `pop-up-buttons`)
 
 Use the `popover` attribute or a menu component with `role="menu"`.
 
@@ -228,18 +228,18 @@ Use the `popover` attribute or a menu component with `role="menu"`.
 - A pull-down button needs at least three items; for one or two, show buttons. A pop-up button (a `<select>` or listbox) is for one choice among exclusive options.
 - Popovers hold a little information or a few related controls, point at their source, close on outside click or Escape, and save what was entered when they close. No popover over a popover. In compact width use a sheet instead.
 
-## Buttons
+## Buttons (HIG: `buttons`)
 
 - Hit region at least 44×44 CSS px on touch, 28×28 with a fine pointer. The drawn shape can be smaller; pad the hit area.
 - About 12 px between bordered or filled controls, about 24 px between bare text or icon controls.
-- In the bars, one tinted control: the primary action. In the content, one or two prominent buttons per view (white text on `--hig-accent-fill`); other content buttons use a gray fill (`--hig-fill`) with label-colored or `--hig-accent-text` text. Distinguish the preferred choice by style, not size: same-size buttons read as a set.
-- Colored text uses the `-text` tokens. The raw system colors are fills and fail 4.5:1 as small text on light backgrounds.
+- In the bars, one tinted control: the primary action. In the content, one or two prominent buttons per view (white text on `--hig-accent-fill`); other content buttons use a gray fill (`--hig-fill`) with `--hig-label` text. Accent-colored text on a gray fill is the familiar iOS look but sits near 4:1, so keep it to bold labels or 18px and up. Distinguish the preferred choice by style, not size: same-size buttons read as a set.
+- Colored text uses the `-text` tokens, which hold 4.5:1 on every `--hig-bg` surface in every appearance. The raw system colors are fills and fail 4.5:1 as small text on light backgrounds.
 - Three states you must draw: hover (pointer only), pressed (`:active`), focus (`:focus-visible` ring). A button with no press state feels broken on touch.
 - Label with a verb in title case ("Add to Cart"). Icon-only buttons need `aria-label`.
 - While an action runs, show progress inside the button and change the label ("Checking Out…"); keep the button the same width, and block double submission.
 - Use `<button>` for actions and `<a>` for navigation. A `div` or `span` with a click handler has no keyboard access, no role and no focus, so it is unreachable for keyboard, switch and screen reader users; in a review that is a must-fix.
 
-## Lists
+## Lists (HIG: `lists-and-tables`)
 
 - Rows are at least 44 px tall and grow with their text. The whole row is the target when it navigates.
 - A row that navigates shows a chevron at the trailing edge; a row that opens details about itself uses an info button. Do not mix the two meanings.

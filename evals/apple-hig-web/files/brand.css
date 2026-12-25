@@ -1,0 +1,53 @@
+/* @file: brand.css */
+/* @desc: Ledgerly dashboard theme tokens */
+
+:root {
+  /* Apple system colors, taken from the HIG color page */
+  --link: #0088ff;
+  --btn-bg: #0088ff;
+  --btn-fg: #ffffff;
+  --danger: #ff383c;
+  --page: #ffffff;
+  --text: #1c1c1e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #0091ff;
+    --btn-bg: #0091ff;
+    --danger: #ff4245;
+    --page: #000000;
+    --text: #ffffff;
+  }
+}
+
+/* Dynamic Type on iPhone */
+html {
+  font: -apple-system-body;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+a {
+  color: var(--link);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+}
+
+.error {
+  font-size: 0.8125rem;
+  color: var(--danger);
+}

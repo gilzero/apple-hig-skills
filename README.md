@@ -69,25 +69,51 @@ skills/
                         web, component rules, patterns and writing
     assets/hig.css      type scale, system colors, materials, safe areas, settings queries
     scripts/            hig_page.py, contrast.py
+evals/                  test prompts, input files, trigger queries and the grader
+scripts/                check.py and hig_drift.py, for maintaining this repo
+hig.lock.json           the HIG change-log dates the references were last checked against
 ```
 
-Both skills bundle two small scripts (Python 3, standard library only):
+Only the `skills/` folders are installed. Every section heading in a reference names its HIG page, for example `## Sheets (HIG: sheets)`, so a rule can be cited or looked up in one step.
+
+Both skills bundle two small scripts (Python 3.9 or later, standard library only, so the `python3` that ships with macOS runs them):
 
 ```bash
-python3 scripts/hig_page.py list              # every HIG page
-python3 scripts/hig_page.py tab-bars sheets   # current text of pages
-python3 scripts/hig_page.py --changes toolbars
+python3 scripts/hig_page.py list                # every HIG page
+python3 scripts/hig_page.py tab-bars sheets     # current text of pages
+python3 scripts/hig_page.py --changes toolbars  # what changed and when
+python3 scripts/hig_page.py --grep "scroll edge"
 python3 scripts/contrast.py '#0066d6' '#ffffff'
+python3 scripts/contrast.py 'rgb(60 60 67 / 0.6)' '#f2f2f7'
 ```
 
-The HIG is revised several times a year. `hig_page.py` reads the live pages, so an agent can check anything the condensed references do not settle.
+The HIG is revised several times a year. `hig_page.py` reads the live pages, so an agent can check anything the condensed references do not settle. `--grep` keeps the pages it reads for 12 hours in the system temp folder; `--fresh` skips that copy.
+
+## Maintaining
+
+```bash
+make qc      # ruff, mypy, then scripts/check.py
+make drift   # compare Apple's live change logs with hig.lock.json
+```
+
+`scripts/check.py` runs offline. It fails when:
+
+- the two copies of the bundled scripts differ, or do not start under the stock macOS `python3`
+- a cited HIG page is not in `hig.lock.json`
+- a line the two skills share has been edited in only one of them
+- a text token in `hig.css` drops below 4.5:1 on a background token, in any of the four appearances
+- the eval files and the grader disagree
+
+`scripts/hig_drift.py` lists the HIG pages whose change log has moved since the last check, with the reference sections that cite each one. After updating those sections, run it with `--update`. A GitHub Actions workflow runs the checks on every push and the drift report weekly.
+
+Evals are described in `evals/README.md`.
 
 ## Limits
 
-- The references are condensed from Apple's text. The component, pattern, Watch and system-experience files were produced by summarizing agents and have not been checked line by line.
-- In `hig.css`, the system colors come from the HIG. Label, fill, background and material values are approximations, and the Dynamic Type recipe is untested on a physical iPhone.
+- The references are condensed from Apple's text. The component, pattern, Watch and system-experience files were produced by summarizing agents and have not been checked line by line. On 2026-12-25 the sizes in the widget, Live Activity and complication tables, and the text, target and contrast minimums, were compared with the live pages and matched.
+- In `hig.css`, the system colors come from the HIG. Label, fill, background and material values are approximations. The cascade was checked in Chrome in all four appearances; the Dynamic Type rule only takes effect in Safari on iPhone and iPad and has not been run on a physical device.
 - Safari and Home Screen web app guidance is general web knowledge, not HIG text.
-- Tested once: each skill ran a build task and a review task against a no-skill baseline. Results were close to the baseline on keyword checks; the skills mainly added current APIs (iPhone Duo), HIG page citations and a consistent review format.
+- The evals are small: four tasks per skill, graded mechanically, one run each. On `claude-fable-5-2` with web access, a no-skill baseline matched the skill on three of the four newer cases. Details are in `evals/README.md`.
 
 ## License
 

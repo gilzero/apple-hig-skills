@@ -6,7 +6,7 @@ Web equivalents: alert = `<dialog role="alertdialog">`; action sheet = bottom sh
 
 Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons · Pull-down buttons · Popovers · Lists and tables · Text fields · Toggles · Pickers · Segmented controls · Sliders · Progress indicators · Page controls · Disclosure controls
 
-## Alerts
+## Alerts (HIG: `alerts`)
 - Use sparingly, only for critical, actionable information. Don't use for info only, for common undoable actions (even destructive ones), or at app launch. Do alert for uncommon, irreversible destructive actions.
 - For choices tied to an intentional action, use an action sheet, not an alert.
 - Content: title, optional informative text, **up to three buttons**. Text field allowed on iOS/iPadOS/macOS/visionOS, only if input is needed to resolve (secure field for passwords).
@@ -21,7 +21,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: app icon shown automatically (replaceable); optional suppression checkbox, accessory view (`accessoryView`), Help button. Use `exclamationmark.triangle` sparingly (unexpected data loss); not for save or empty trash.
 - visionOS: accessory view max height 154 pt, 16 pt corner radius.
 
-## Action sheets
+## Action sheets (HIG: `action-sheets`)
 - Use for choices related to an action the person initiated. Use sparingly. Not a menu (menus are deliberately revealed); not an alert.
 - SwiftUI: confirmation dialog presentation modifier; UIKit: `UIAlertController.Style.actionSheet`.
 - Title fits one line; message only if necessary.
@@ -30,7 +30,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - watchOS: **max four buttons including Cancel** (at most three others). Styles: Default, Destructive, Cancel.
 - Not supported in visionOS.
 
-## Menus
+## Menus (HIG: `menus`)
 - Labels: verb/verb phrase for actions; **title-style capitalization**; drop articles (a, an, the).
 - Append ellipsis (…) when more input or choices are needed before the action completes.
 - Unavailable items dimmed (not hidden). A menu or submenu whose items are all unavailable must still open.
@@ -42,7 +42,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - visionOS: small or large only; open near the controlled content; prefer `subtle` breakthrough effect over `prominent`/`none` (Dec 2025).
 - In-game menus: use platform default interaction; ensure legible, tappable size.
 
-## Context menus
+## Context menus (HIG: `context-menus`)
 - Quick access to the most relevant commands for an item; not advanced/rare ones. Keep short. Support consistently across the app.
 - **Every item must also be available in the main UI** (macOS: menu bar).
 - Submenus: one level, descriptive title. Separators: no more than about **three groups**.
@@ -56,13 +56,13 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - visionOS: consider instead of panel/inspector; don't exceed window height.
 - Not supported in watchOS.
 
-## Pop-up buttons
+## Pop-up buttons (HIG: `pop-up-buttons`)
 - Flat list of **mutually exclusive** options or states. Use a pull-down button instead for actions, multiple selection, or submenus.
 - Provide a useful default (the most likely). Make options predictable (introductory label or descriptive button label). Optional "Custom" item and explanatory text below the list.
 - iPadOS: in popovers/modals, consider instead of a disclosure-indicator drill-in for small option sets.
 - Not supported in tvOS or watchOS.
 
-## Pull-down buttons
+## Pull-down buttons (HIG: `pull-down-buttons`)
 - Commands/items directly related to the button (Add, Sort, Back history). Mutually exclusive non-command choices: pop-up button.
 - Don't hide all of a view's primary actions in one.
 - **Minimum three items**; for 1–2 use buttons or toggles. Avoid very long lists.
@@ -71,7 +71,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - iOS/iPadOS: a "More" (ellipsis) button saves space but hurts discoverability. Can also open on touch and hold.
 - Not supported in tvOS or watchOS.
 
-## Popovers
+## Popovers (HIG: `popovers`)
 - Transient; a small amount of information or a few related tasks. Never for warnings (use an alert).
 - Arrow points at the source; don't cover the source or essential content.
 - Close/Cancel/Done button only for confirmation or guidance (save vs discard). Otherwise dismiss on outside tap or selection; stay open for multiple selection.
@@ -82,7 +82,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: may be detachable into a panel; change appearance minimally.
 - Not supported in tvOS or watchOS.
 
-## Lists and tables
+## Lists and tables (HIG: `lists-and-tables`)
 - Best for text. Widely varying item sizes or many images: collection. Hierarchy on macOS: outline view.
 - Allow reordering where useful. iOS/iPadOS require edit mode to select table items.
 - Selection feedback: navigation lists keep the row highlighted; option lists highlight briefly then show a checkmark.
@@ -94,7 +94,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - tvOS: focused rows grow and round; don't add your own corner masks to images.
 - watchOS: limit rows (offer "view more"); keep detail views non-scrolling to support vertical page-based navigation.
 
-## Text fields
+## Text fields (HIG: `text-fields`)
 - Small, specific input; larger text: text view.
 - Placeholder hint **plus** a separate label (placeholder disappears).
 - **Always use a secure field (`SecureField`) for sensitive data.**
@@ -107,7 +107,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: text + choice list = combo box.
 - tvOS/watchOS: minimize text entry; watchOS prefer lists.
 
-## Toggles
+## Toggles (HIG: `toggles`)
 - Only two opposing states; a list of choices: pop-up button.
 - Make state differences obvious; **never color alone**.
 - iOS/iPadOS: **switch style only in a list row** (no extra label). Outside lists use a toggle button (icon plus background change; no explanatory label; `changesSelectionAsPrimaryAction`). Default green switch; change only if needed, keeping contrast.
@@ -116,7 +116,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
   - Checkbox: title on trailing side; on/off/mixed (dash, `allowsMixedState`); use for hierarchies with leading alignment and indentation; parent shows mixed when children differ. Group label baseline aligned with first checkbox.
   - Radio: mutually exclusive, typically **2–5**; more than about five: pop-up button. Multiple selection: checkboxes. Single on/off: checkbox. Consistent horizontal spacing based on longest label.
 
-## Pickers
+## Pickers (HIG: `pickers`)
 - Medium-to-long lists. Short list: pull-down button. Very large: list/table (with index).
 - Predictable, logical order (e.g. alphabetical). Show in context (below/near the field, bottom of window, or popover); don't switch views.
 - Minute interval must divide evenly into 60 (default 0–59).
@@ -124,7 +124,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: textual (compact, specific entry) or graphical (calendar browsing, ranges, clock). `NSDatePicker`.
 - watchOS: Digital Crown, wheels style; long lists use `navigationLink` style.
 
-## Segmented controls
+## Segmented controls (HIG: `segmented-controls`)
 - 2+ equal-width segments; single choice (macOS also multiple), or momentary action buttons.
 - Don't mix selection and actions in one control.
 - Max about **5–7 segments** wide, about **5 on iPhone**.
@@ -134,7 +134,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - tvOS: prefer split view for filtering; segments select on focus, keep other focusables away.
 - Not supported in watchOS.
 
-## Sliders
+## Sliders (HIG: `sliders`)
 - Minimum leading (or bottom), maximum trailing (or top).
 - Wide ranges: add text field and stepper.
 - iOS/iPadOS: **don't use a slider for audio volume**; use a volume view.
@@ -142,7 +142,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - visionOS: prefer horizontal. watchOS: stepped or continuous with +/- buttons; custom glyphs if needed.
 - Not supported in tvOS.
 
-## Progress indicators
+## Progress indicators (HIG: `progress-indicators`)
 - Prefer determinate. Report accurately; even pacing (avoid 90% fast then slow last 10%). Keep moving; explain stalls.
 - Switch indeterminate to determinate when duration is known. **Don't switch from circular to bar.**
 - Bars fill leading to trailing; circular fill clockwise. `ProgressView`.
@@ -152,7 +152,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - macOS: indeterminate bar or spinner; spinner for background or tight spaces; don't label spinners.
 - watchOS: white by default; tint allowed.
 
-## Page controls
+## Page controls (HIG: `page-controls`)
 - Ordered flat list of peer pages; not hierarchy (use sidebar/split view). **Center at bottom.**
 - Avoid more than about **10 dots** (use a grid).
 - No more than **two different indicator images**; simple (no text, negative space, inner lines); don't color indicators.
@@ -161,7 +161,7 @@ Contents: Alerts · Action sheets · Menus · Context menus · Pop-up buttons ·
 - watchOS: bottom (horizontal) or beside Digital Crown (vertical tab view); prefer vertical pagination; ideally one screen per page, variable-height pages after fixed ones.
 - Not supported in macOS.
 
-## Disclosure controls
+## Disclosure controls (HIG: `disclosure-controls`)
 - Frequent controls visible; advanced hidden by default.
 - Triangle: points inward from leading edge when closed, down when open; descriptive label ("Advanced Options").
 - Disclosure button: points down when closed, up when open; near what it reveals; **max one per view**.

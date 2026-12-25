@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Launching · Loading · Onboarding · Feedback · Modality · Searching · Settings · Entering data · Going full screen · Multitasking · Drag and drop · File management · Undo and redo · Managing accounts · Managing notifications · Offering help · Charting data · Collaboration and sharing · Playing audio · Playing video · Playing haptics · Printing · Ratings and reviews · Privacy · Writing · Inclusion · Right to left · Branding
 
-## Launching
+## Launching (HIG: `launching`)
 - Launch instantly; people may not want to wait more than a couple of seconds.
 - Launch screen: provide where required (iOS, iPadOS, tvOS). macOS, visionOS, watchOS don't require one.
 - Launch screen must be nearly identical to the first screen, matching current orientation and appearance mode. If the first transition is a solid color, show only that color.
@@ -15,7 +15,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - tvOS: launch screen is static; live-viewing apps may auto-play after a few seconds of inactivity.
 - visionOS: consider launching in the Shared Space even if fully immersive.
 
-## Loading
+## Loading (HIG: `loading`)
 - Show something immediately (placeholder text, graphics, animation); never a blank wait. Replace as content arrives.
 - Let people do other things while content loads in background.
 - Long loads: offer tips/hints; estimate remaining time so content neither cuts off nor repeats.
@@ -24,7 +24,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - watchOS: avoid loading indicators; but if content needs a second or two, an indicator beats a blank screen.
 
 
-## Onboarding
+## Onboarding (HIG: `onboarding`)
 - Fast, fun, optional; happens after launch, not part of it.
 - Teach through interactivity; prefer contextual tips (TipKit) placed near the relevant UI over one long flow.
 - Prerequisite onboarding must be brief and not require memorizing.
@@ -37,7 +37,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Permission requests belong in onboarding only if the app can't function without them; otherwise ask at first use.
 - Don't ask for ratings or purchases before people have experienced the app.
 
-## Feedback
+## Feedback (HIG: `feedback`)
 - Match delivery to significance: status passive and near the items; data-loss warnings interrupt.
 - Use multiple channels (color, text, sound, haptics) so it works silenced, not looking, or with VoiceOver.
 - Alerts only for critical, ideally actionable info.
@@ -46,7 +46,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Say when a command can't be carried out and why.
 - watchOS: avoid indeterminate indicators; say a notification will arrive when done.
 
-## Modality
+## Modality (HIG: `modality`)
 - Modal only with a clear benefit; keep tasks short and narrow.
 - No "app within an app": avoid view hierarchies; if subviews needed, one path, with no buttons mistakable for dismiss.
 - Full-screen modal for media, camera, in-depth multistep tasks.
@@ -55,7 +55,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Title the modal with its task.
 - Dismiss one modal before presenting another. Alerts may sit over modals; never more than one alert at once.
 
-## Searching
+## Searching (HIG: `searching`)
 - If search matters, give it a primary position (Notes: field in bottom toolbar; Photos/TV: dedicated tab).
 - One clear location for app-wide search; local filter-style search OK for distinct sections.
 - Show current scope (placeholder, scope bar, title).
@@ -64,7 +64,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Index content for Spotlight with metadata; CSImportExtension for custom file types; Quick Look generator; prefer system open/save views.
 
 
-## Settings
+## Settings (HIG: `settings`)
 - Defaults should suit most people; minimize number of settings.
 - Don't ask for what you can detect (controller, Dark Mode).
 - Never duplicate systemwide settings (accessibility, scrolling, authentication).
@@ -75,7 +75,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - macOS: Settings item in App menu (document options in File menu); no settings button in window toolbar. Window: noncustomizable, always-visible toolbar of panes with active button indicated; title = current pane, or "App Name Settings" if single pane; reopen last-viewed pane; dim minimize and maximize buttons.
 - watchOS: no custom settings in system Settings; put few options at bottom of main view or in a More menu.
 
-## Entering data
+## Entering data (HIG: `entering-data`)
 - Get data from system/permission instead of asking; prefill reasonable defaults.
 - Label clearly ("Email") or prompt ("username@company.com").
 - Secure field for sensitive data (SecureField; tvOS isSecureDigitEntry).
@@ -85,7 +85,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Enable Next/Continue only after required data is entered.
 - macOS (incl. iOS apps on Mac): expansion tooltip for truncated field text.
 
-## Going full screen
+## Going full screen (HIG: `going-full-screen`)
 - Offer for games, media, in-depth tasks. iPhone, iPad, Mac only (not tvOS, visionOS, watchOS).
 - Adjust layout subtly; don't programmatically resize the window; same items.
 - Keep essential controls available without exiting.
@@ -97,7 +97,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - macOS: use system full screen (handles camera housing; toggleFullScreen(_:)); games don't change display mode; let people choose (Enter Full Screen button, View menu, Control-Command-F); no custom window-mode menu.
 
 
-## Multitasking
+## Multitasking (HIG: `multitasking`)
 - Nearly every app must support it (exceptions: some games, visionOS Full Space). Not on watchOS.
 - Always be ready to save and restore context. Pause attention-demanding activity on switch.
 - Audio interruptions: pause indefinitely for primary (music, podcast, audiobook); duck or pause for short (GPS), then restore.
@@ -108,7 +108,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - visionOS: don't alter window edge appearance; don't pause video when people look away; audio may duck if not Now Playing; closing Now Playing window pauses audio.
 
 
-## Drag and drop
+## Drag and drop (HIG: `drag-and-drop`)
 - Same container = move; different container = copy; between apps = always copy. Choose the least destructive expectation.
 - Support widely; always offer alternatives (menu commands); iOS accessibilityDragSourceDescriptors / accessibilityDropPointDescriptors.
 - Multi-item drag where sensible; iPadOS can add items mid-drag (flocking) and must accept multiple simultaneous drops.
@@ -128,7 +128,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - visionOS: dropping into empty space opens the app (NSUserActivity).
 - Not on tvOS, watchOS.
 
-## File management
+## File management (HIG: `file-management`)
 - Provide New/Open via menus and shortcuts (iPadOS shows them on holding Command; macOS File menu) plus an Add (+) button.
 - Custom file browser: allow navigating the whole file system.
 - Autosave periodically and on close/switch; no required save action.
@@ -139,7 +139,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - macOS: default file browser unless important reason; "open recent", filters, multi-select; rename Open button to task ("Insert"); new doc is "Untitled"; save view lets change name, format, location; accessory view OK; Finder Sync for badges/menus/toolbar buttons.
 - macOS autosave off ("Ask to keep changes when closing documents"): dot on close button and Window menu entry; save dialog on close, quit, logout, restart. With autosave on, no dot. "Edited" title suffix allowed; remove on save.
 
-## Undo and redo
+## Undo and redo (HIG: `undo-and-redo`)
 - Help predict (labels like "Undo Typing", "Redo Bold") and show the result (scroll to it).
 - Unlimited multiple undo back to open/save; consider batch revert.
 - Dedicated buttons only when necessary; standard symbols, in a toolbar.
@@ -147,7 +147,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - macOS: top of Edit menu; Command-Z, Shift-Command-Z.
 - Not on tvOS, watchOS.
 
-## Managing accounts
+## Managing accounts (HIG: `managing-accounts`)
 - Require an account only if core functionality needs it; delay sign-in as long as possible; explain benefits in sign-in view.
 - Use Sign in with Apple; otherwise (iOS, iPadOS, macOS, visionOS) prefer passkeys. If passwords, require two-factor.
 - Name the method ("Sign In with Face ID", not "Sign In"); mention only methods available on the device (LABiometryType).
@@ -159,7 +159,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - tvOS: minimal input; prefer another device for sign-up/auth; don't ask profile every user switch.
 - watchOS: Keychain via iCloud sync.
 
-## Managing notifications
+## Managing notifications (HIG: `managing-notifications`)
 - Permission required before any notification.
 - Interruption levels: Passive; Active (default); Time Sensitive; Critical (entitlement required).
 
@@ -175,14 +175,14 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - No marketing notifications without explicit opt-in (alert/modal describing types, with opt in/out); never Time Sensitive for marketing; provide in-app settings screen to change the choice.
 - watchOS mirrors iPhone settings; swipe left on a notification for per-notification options.
 
-## Offering help
+## Offering help (HIG: `offering-help`)
 - Tie help to the current task; easy to dismiss. Inline view for 1–2 step tasks, tutorial for complex ones.
 - Platform-correct terms (no "click" on iPhone, no "tap" for a Mac menu item); match the input device in use.
 - Don't explain standard components.
 - Tips (TipKit): popover (preserve flow), inline (keep surroundings visible), annotation-style (points to element), hint-style (not tied to UI). Only for features of 3 actions or fewer; 1–2 sentences; action-oriented; no promotion. Eligibility rules; cadence e.g. once every 24 hours. Filled symbol variant; don't duplicate a symbol already adjacent. Buttons may link to settings/more info.
 - macOS/visionOS tooltips (help(_:)): describe only that control; start with a verb ("Restore default settings"); don't repeat control name; max about 60–75 characters; fragments, drop articles; sentence case; no ending punctuation on sentences unless app style requires; may vary by state.
 
-## Charting data
+## Charting data (HIG: `charting-data`)
 - Chart to highlight important info; otherwise use a list/table.
 - Keep simple; progressive disclosure for detail.
 - Accessibility labels for values/components plus accessibility elements for interaction; a headline doesn't replace labels.
@@ -191,7 +191,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Size to functionality; small glanceable versions can expand.
 - Consistent type and style across similar charts; same dataset keeps chart type, colors, annotations, layout.
 
-## Collaboration and sharing
+## Collaboration and sharing (HIG: `collaboration-and-sharing`)
 - Share button in a convenient spot such as a toolbar (ShareLink).
 - Support "send copy" in share sheet (CloudKit: pass file + collaboration object; custom: include file or plain text). Custom infrastructure also needs universal links.
 - Succinct permission summaries ("Only invited people can edit", "Everyone can make changes"); few, grouped options.
@@ -200,7 +200,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Consider Messages event notifications (SWHighlightEvent) with universal links.
 - watchOS: ShareLink. Not on tvOS.
 
-## Playing audio
+## Playing audio (HIG: `playing-audio`)
 - Silent mode: only explicitly initiated audio plays (media, alarms, audio/video messaging); silence effects, clicks, soundtracks.
 - Respect system volume; adjust only relative levels. Headphones: connect reroutes without interruption; disconnect pauses immediately.
 - Permit rerouting; use system volume view (MPVolumeView).
@@ -220,7 +220,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - tvOS: sound only when initiated. visionOS: prefer playing sound; design sounds for custom elements; vary repetitive sounds; never rely on sound alone.
 - watchOS: 64 kbps HE-AAC; consider Now Playing view.
 
-## Playing video
+## Playing video (HIG: `playing-video`)
 - Use system player; custom ones must mimic it.
 - Default modes: aspect-fill (resizeAspectFill) for 2:1 through 2.40:1; fit (resizeAspect) for 4:3, 16:9 up to 2:1, and above 2.40:1.
 - Keep original aspect ratio; never bake letterbox/pillarbox padding into video.
@@ -231,7 +231,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - visionOS: don't auto-start fully immersive video; scrubbing thumbnails 160 px wide; don't expand inline player to fill window; don't occlude controls.
 - watchOS: clips no longer than 30 s; H.264 High Profile, 160 kbps at up to 30 fps; full screen 208x260 px; 16:9 320x180 px; audio 64 kbps HE-AAC; don't scale; poster must represent content and not look like a control.
 
-## Playing haptics
+## Playing haptics (HIG: `playing-haptics`)
 - Use system patterns per documented meaning; consistent cause and effect; match visual/audio intensity and sharpness; don't overuse; short, discrete haptics in apps; always optional; don't disrupt camera, gyroscope, mic.
 - Custom (Core Haptics): transient vs continuous events; sharpness and intensity.
 - iOS: notification, impact, selection (UIFeedbackGenerator); switches, sliders, pickers have built-ins.
@@ -239,20 +239,20 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - watchOS (WKHapticType): Notification, Up, Down, Success, Failure, Retry, Start, Stop, Click (don't overuse/overlap). Digital Crown detents on Series 4+.
 - Apple Pencil Pro: avoid continuous haptics.
 
-## Printing
+## Printing (HIG: `printing`)
 - macOS: Print in File menu; toolbar Print optional/customizable. iOS/iPadOS: toolbar button opening an action sheet.
 - When printing impossible: dim (macOS menu), remove from action sheet (iOS); dim or hide custom buttons.
 - Use system print view for range, copies, duplex.
 - macOS: custom print panel category named uniquely (e.g., app name); page setup dialog for document-specific settings (don't reimplement orientation, reverse order); clarify option dependencies; disclosure control labeled "Advanced Options"; preview effects; store settings with document at least until closed.
 - Not on tvOS, watchOS.
 
-## Ratings and reviews
+## Ratings and reviews (HIG: `ratings-and-reviews`)
 - Ask only after demonstrated engagement; never at first launch or onboarding; at natural breaks, not mid-task.
 - Allow at least a week or two between requests.
 - Prefer system prompt (RequestReviewAction): max 3 displays per app per 365 days; users can opt out.
 - Resetting summary rating on a release reduces rating count.
 
-## Privacy
+## Privacy (HIG: `privacy`)
 - Request only data you need, as specific as possible, at the moment of use; not at launch unless required to function.
 - Process on device where possible. Honor Hide My Email, Mail Privacy Protection.
 - Permission needed for: personal data, user content, Bluetooth/home/Wi-Fi/local network, camera/mic, ARKit data (visionOS Full Space), advertising identifier.
@@ -264,7 +264,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - macOS: Developer ID outside store; sandbox required for Mac App Store; don't assume single signed-in user.
 - visionOS: back camera gives blank input; remove camera features or offer import.
 
-## Writing
+## Writing (HIG: `writing`)
 - Consistent voice and term list; tone fits context. Plain, concise, jargon-free, not gendered.
 - Most important info first; split multiple ideas.
 - Verb labels ("Send", not "Let's do it!"); never "Click here".
@@ -278,7 +278,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Text fields: label all, hint/placeholder ("name@example.com"), errors beside field.
 
 
-## Inclusion
+## Inclusion (HIG: `inclusion`)
 - Address people as "you", not "the user"/"the player"; reserve "we/our" for the company (Writing advises avoiding "we").
 - Define technical terms; no colloquialisms ("peanut gallery", "grandfathered in"); careful with humor.
 - Avoid unnecessary gender ("Subscribers can post recipes..."); nongendered figures; let people customize avatars; if gender required, offer nonbinary, self-identify, decline to state.
@@ -286,7 +286,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - People-first language about disability; no disability as negative metaphor; support VoiceOver, captions, Switch Control, Speak Screen.
 - Internationalize; check color meaning per locale.
 
-## Right to left
+## Right to left (HIG: `right-to-left`)
 - System frameworks flip automatically; mirror alignment otherwise.
 - Paragraphs (3+ lines) align by their language; 1–2 line blocks by UI direction; list items all same alignment.
 - Never reverse digits within a number; reverse numeral sequences that show progress/order.
@@ -295,7 +295,7 @@ Contents: Launching · Loading · Onboarding · Feedback · Modality · Searchin
 - Don't flip photos/artwork (make new versions if direction-dependent); reverse order of ordered images.
 - Flip text/reading-direction and forward/back motion icons (e.g., speaker waves); don't flip logos, universal marks (checkmark), real-world objects (clock); keep slash and tool handedness; localize icons containing text.
 
-## Branding
+## Branding (HIG: `branding`)
 - Accent color sparingly: not broadly on controls; reserve for primary actions and status (unread badges, selected tab icon).
 - Put brand color in the content layer, scrolling beneath Liquid Glass controls.
 - Custom font OK for headlines/subheads if legible with Dynamic Type and Bold Text; system font for body/captions.

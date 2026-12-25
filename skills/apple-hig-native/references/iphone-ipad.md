@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: iPhone · iPad · Windows on iPad · The iPad menu bar · Keyboard, pointer and Pencil · One app across iPhone and iPad
 
-## iPhone
+## iPhone (HIG: `designing-for-ios`)
 
 People hold an iPhone in one or both hands, a foot or two away, in either orientation, for sessions of a minute or an hour, switching apps constantly.
 
@@ -19,7 +19,7 @@ People hold an iPhone in one or both hands, a foot or two away, in either orient
 - A launch screen is required and must look like the first screen, with no text, logo or branding.
 - System surfaces to plan for: widgets, Live Activities and the Dynamic Island, Home Screen quick actions, Spotlight, App Shortcuts, the Action button, Control Center controls, the share sheet. See `system-experiences.md`.
 
-## iPad
+## iPad (HIG: `designing-for-ipados`)
 
 People hold an iPad, prop it on a stand or dock it to a keyboard, up to about three feet away, using touch, keyboard, trackpad and Apple Pencil, often together, for anything from a quick action to hours of work.
 
@@ -33,7 +33,7 @@ People hold an iPad, prop it on a stand or dock it to a keyboard, up to about th
 - Context menus on touch and hold and on secondary click; consider one on empty space for creating items.
 - The iPad app should move to the Mac gracefully, since iPad apps run there.
 
-## Windows on iPad
+## Windows on iPad (HIG: `windows`, `multitasking`)
 
 Since iPadOS 26, an app runs full screen or in a freely resizable window, and an app can have several windows. The app neither controls nor learns the arrangement, so it must work at any size.
 
@@ -45,7 +45,7 @@ Since iPadOS 26, an app runs full screen or in a freely resizable window, and an
 - Say "window" in the interface, not "scene".
 - A full-screen experience may ask for an extra swipe before the Dock appears; games are the usual case.
 
-## The iPad menu bar
+## The iPad menu bar (HIG: `the-menu-bar`)
 
 iPad has a menu bar, hidden until the pointer reaches the top edge or the person swipes down from it.
 
@@ -56,7 +56,7 @@ iPad has a menu bar, hidden until the pointer reaches the top edge or the person
 - Consider listing the app's tabs in the View menu with keyboard shortcuts.
 - Rows are taller than on the Mac, so group with submenus more readily.
 
-## Keyboard, pointer and Pencil
+## Keyboard, pointer and Pencil (HIG: `keyboards`, `pointing-devices`, `apple-pencil-and-scribble`)
 
 - Holding Command shows the app's shortcuts. Provide the standard ones (`inputs.md`) and a few custom ones for frequent actions.
 - Keyboard focus moves through content (lists, text fields, sidebars, collections), not through buttons, switches and segmented controls. Tab moves between focus groups; arrow keys move within one.

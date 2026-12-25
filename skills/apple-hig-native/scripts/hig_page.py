@@ -7,19 +7,38 @@ Usage:
   python3 hig_page.py tab-bars sheets      # full text of one or more pages
   python3 hig_page.py --changes tab-bars   # only the page's change log
   python3 hig_page.py --grep "scroll edge" # slugs whose text mentions a phrase
+  python3 hig_page.py --grep --fresh "scroll edge"  # the same, ignoring the cache
 
 The site is a JavaScript app, so fetching the HTML returns nothing useful.
-This reads the JSON the site itself loads. Standard library only.
+This reads the JSON the site itself loads. Page text and change logs are always
+live. --grep reads every page, so it keeps each for 12 hours in the system
+temp folder. Standard library only, Python 3.9 or later.
 """
 
+from __future__ import annotations
+
+import http.client
 import json
+import os
+import re
 import sys
+import tempfile
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 BASE = "https://developer.apple.com/tutorials/data"
 INDEX = BASE + "/index/design--human-interface-guidelines"
 ROOT = "/design/human-interface-guidelines"
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+ATTEMPTS = 3
+CACHE_DIR = Path(tempfile.gettempdir()) / "hig-page-cache"
+CACHE_SECONDS = 12 * 60 * 60
+GREP_WORKERS = 6
+
+cache_is_writable = True
 
 
 class HigFetchError(RuntimeError):
@@ -27,12 +46,24 @@ class HigFetchError(RuntimeError):
 
 
 def fetch_json(url: str) -> dict:
-    request = urllib.request.Request(url, headers={"User-Agent": "hig-page/1.0"})
-    try:
-        with urllib.request.urlopen(request, timeout=40) as response:
-            return json.load(response)
-    except Exception as error:
-        raise HigFetchError(f"could not load {url}: {error}") from error
+    request = urllib.request.Request(url, headers={"User-Agent": "hig-page/1.1"})
+    failure: Exception | None = None
+    for attempt in range(ATTEMPTS):
+        if attempt:
+            time.sleep(attempt * 1.5)
+        try:
+            with urllib.request.urlopen(request, timeout=40) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                raise HigFetchError(f"no page at {url} (run `hig_page.py list` for the slugs)") from error
+            if error.code < 500:
+                raise HigFetchError(f"could not load {url}: {error}") from error
+            failure = error
+        except (OSError, http.client.HTTPException, ValueError) as error:
+            # Dropped connections and truncated bodies are usually gone on the next try.
+            failure = error
+    raise HigFetchError(f"could not load {url} after {ATTEMPTS} attempts: {failure}") from failure
 
 
 def index_pages() -> list[tuple[str, str, str]]:
@@ -41,10 +72,13 @@ def index_pages() -> list[tuple[str, str, str]]:
 
     def walk(node: dict, trail: tuple[str, ...]) -> None:
         title = node.get("title", "")
-        path = node.get("path")
-        if path and path.startswith(ROOT + "/"):
-            pages.append((path.rsplit("/", 1)[-1], title, " > ".join(trail[1:])))
-        for child in node.get("children", []):
+        path = node.get("path") or ""
+        children = node.get("children", [])
+        # A page that has children opens its own section, so it is listed under its own name.
+        section = trail + (title,) if children else trail
+        if path.startswith(ROOT + "/"):
+            pages.append((path.rsplit("/", 1)[-1], title, " > ".join(section[1:])))
+        for child in children:
             walk(child, trail + (title,))
 
     for node in fetch_json(INDEX)["interfaceLanguages"]["swift"]:
@@ -113,6 +147,8 @@ def blocks(items: list | None, refs: dict) -> str:
 
 
 def page_markdown(slug: str) -> str:
+    if not SLUG.fullmatch(slug):
+        raise HigFetchError(f"not a page slug: {slug!r} (slugs look like tab-bars; run `hig_page.py list`)")
     data = fetch_json(f"{BASE}{ROOT}/{slug}.json")
     refs = data.get("references", {})
     title = data.get("metadata", {}).get("title", slug)
@@ -120,36 +156,87 @@ def page_markdown(slug: str) -> str:
     return f"# {title}\nhttps://developer.apple.com{ROOT}/{slug}\n\n{inline(data.get('abstract'), refs)}\n{body}\n"
 
 
+def cached_markdown(slug: str, fresh: bool) -> str:
+    """Page text for --grep: a recent copy from the temp folder, else live."""
+    global cache_is_writable
+    path = CACHE_DIR / f"{slug}.md"
+    if not fresh and SLUG.fullmatch(slug):
+        try:
+            if time.time() - path.stat().st_mtime < CACHE_SECONDS:
+                return path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            pass
+    text = page_markdown(slug)
+    if cache_is_writable:
+        try:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            partial = path.with_suffix(f".{os.getpid()}.part")
+            partial.write_text(text, encoding="utf-8")
+            os.replace(partial, path)
+        except OSError as error:
+            cache_is_writable = False
+            print(f"hig_page: cache off, {CACHE_DIR} is not writable ({error})", file=sys.stderr)
+    return text
+
+
 def change_log(markdown: str) -> str:
     marker = "## Change log"
-    return markdown[markdown.index(marker):] if marker in markdown else "(no change log on this page)"
+    return markdown[markdown.index(marker) :] if marker in markdown else "(no change log on this page)"
+
+
+def print_index() -> int:
+    section = None
+    for slug, title, trail in index_pages():
+        if trail != section:
+            section = trail
+            print(f"\n[{section}]")
+        print(f"  {slug}  —  {title}")
+    return 0
+
+
+def print_matches(needle: str, fresh: bool) -> int:
+    slugs = [slug for slug, _, _ in index_pages()]
+
+    def load(slug: str) -> str | HigFetchError:
+        try:
+            return cached_markdown(slug, fresh)
+        except HigFetchError as error:
+            return error
+
+    unread: list[str] = []
+    with ThreadPoolExecutor(GREP_WORKERS) as pool:
+        for slug, text in zip(slugs, pool.map(load, slugs)):
+            if isinstance(text, HigFetchError):
+                unread.append(slug)
+                continue
+            hits = [line for line in text.splitlines() if needle in line.lower()]
+            if hits:
+                print(f"{slug} ({len(hits)}): {hits[0][:160]}")
+    if unread:
+        raise HigFetchError(f"{len(unread)} of {len(slugs)} pages could not be loaded and were not searched: {', '.join(unread)}")
+    return 0
 
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    if argv[0] == "list":
-        section = None
-        for slug, title, trail in index_pages():
-            if trail != section:
-                section = trail
-                print(f"\n[{section}]")
-            print(f"  {slug}  —  {title}")
-        return 0
-    if argv[0] == "--grep":
-        if len(argv) < 2:
+    fresh = "--fresh" in argv
+    argv = [argument for argument in argv if argument != "--fresh"]
+    command, rest = (argv[0], argv[1:]) if argv else ("", [])
+    if command == "list":
+        return print_index()
+    if command == "--grep":
+        if not rest:
             raise HigFetchError("--grep needs a phrase")
-        needle = " ".join(argv[1:]).lower()
-        slugs = [slug for slug, _, _ in index_pages()]
-        with ThreadPoolExecutor(12) as pool:
-            for slug, text in zip(slugs, pool.map(page_markdown, slugs)):
-                hits = [line for line in text.splitlines() if needle in line.lower()]
-                if hits:
-                    print(f"{slug} ({len(hits)}): {hits[0][:160]}")
-        return 0
-    only_changes = argv[0] == "--changes"
-    for slug in argv[1:] if only_changes else argv:
+        return print_matches(" ".join(rest).lower(), fresh)
+    only_changes = command == "--changes"
+    if command.startswith("--") and not only_changes:
+        raise HigFetchError(f"unknown option {command} (see --help)")
+    slugs = rest if only_changes else argv
+    if not slugs:
+        raise HigFetchError("give at least one page slug, such as tab-bars")
+    for slug in slugs:
         text = page_markdown(slug)
         print(change_log(text) if only_changes else text)
     return 0

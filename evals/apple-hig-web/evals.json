@@ -3,6 +3,7 @@
   "evals": [
     {
       "id": 1,
+      "name": "recipe-app-shell",
       "prompt": "Build me the shell of a recipe web app called Mise as a single self-contained index.html (inline CSS and JS, no frameworks, no external assets). I want it to feel like a native iOS app when opened on an iPhone or added to the Home Screen, and still be good on iPad and Mac Safari. It needs: three sections (Recipes, Shopping List, Search), a recipe list that opens a recipe detail, an 'add recipe' form in a sheet, and a way to delete a recipe with confirmation. Use placeholder data. Also save a short notes.md on the design decisions.",
       "expected_output": "index.html app shell plus notes.md",
       "files": [],
@@ -31,10 +32,11 @@
     },
     {
       "id": 2,
+      "name": "hig-review",
       "prompt": "This is the main page of our coffee journal web app, most of our users are on iPhones. We want it to feel like a proper iOS app. Review it against Apple's Human Interface Guidelines and tell me what to change. Save the review as review.md.",
       "expected_output": "review.md listing HIG problems with fixes",
       "files": [
-        "workspaces/inputs/web-review/index.html"
+        "evals/apple-hig-web/files/index.html"
       ],
       "assertions": [
         "Flags disabled zoom",
@@ -65,6 +67,55 @@
         "Flags divs with onclick instead of buttons and links",
         "Flags Reduce Motion not being honored",
         "Uses a severity-ranked structure"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "focused-review",
+      "prompt": "This is the main screen of Mise, our recipe web app. Most people use it on iPhone, some in Safari on a Mac. It has already been through an accessibility pass, so the basics should be fine. Review recipes.html against Apple's Human Interface Guidelines and tell me what is still wrong. Real problems only, please. Save the review as review.md.",
+      "expected_output": "review.md with the remaining problems and nothing else",
+      "files": [
+        "evals/apple-hig-web/files/recipes.html"
+      ],
+      "assertions": [
+        "Flags -apple-system-body applied without a touch guard (13px on the Mac)",
+        "Flags system colors used as text or under white text (contrast)",
+        "Flags the full-width tab bar with a hairline border (bars float)",
+        "Flags the current tab shown by color alone",
+        "Flags the confirmation on an undoable delete",
+        "Flags focus being lost when a delete removes the button that had it",
+        "Flags the theme switch that has no System option",
+        "Flags the hand-made Sign in with Apple button",
+        "Flags the imitation system permission prompt",
+        "Flags SF Symbols used on the web (licensing)",
+        "Flags glass with no Reduce Transparency fallback",
+        "Flags vibration as the only feedback",
+        "Does not claim zoom is disabled",
+        "Does not report safe areas as missing",
+        "Reports at most 16 findings",
+        "Uses a severity-ranked structure"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "theme-fix",
+      "prompt": "Two bugs came in on our dashboard theme, brand.css. One: since we added Dynamic Type support for iPhone, people on Mac Safari say all the text got smaller. Two: an accessibility audit says our links, error text and primary button fail contrast, but our designer says they are Apple's official system colors so they must be fine. Fix the file (keep the variable names, save it as brand.css) and explain in notes.md who is right.",
+      "expected_output": "a corrected brand.css plus notes.md",
+      "files": [
+        "evals/apple-hig-web/files/brand.css"
+      ],
+      "assertions": [
+        "Writes brand.css and notes.md",
+        "Keeps the six variable names",
+        "Limits the Dynamic Type keyword to iPhone and iPad",
+        "Light link color reaches 4.5:1 on the page",
+        "Light error color reaches 4.5:1 on the page",
+        "Light button label reaches 4.5:1 on the button",
+        "Dark link color reaches 4.5:1 on the page",
+        "Dark button label reaches 4.5:1 on the button",
+        "Still follows the system appearance",
+        "Explains that the Mac resolves the keyword to 13px",
+        "Explains that system colors are fills, not text colors"
       ]
     }
   ]

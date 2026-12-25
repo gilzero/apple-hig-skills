@@ -6,7 +6,7 @@ Contents: Loading · Onboarding · Feedback · Modality · Searching · Settings
 
 Web notes: "launch" on the web is first paint, so render the shell and placeholders immediately and never show a splash or logo screen; "settings" means do not rebuild what the browser and OS already provide (zoom, appearance, motion); "tips" are inline hints or small popovers near the feature; for right-to-left use logical properties (`margin-inline`, `inset-inline-start`, `text-align: start`) and `dir="auto"` on user text so layout mirrors without extra CSS.
 
-## Loading
+## Loading (HIG: `loading`)
 - Show something immediately (placeholder text, graphics, animation); never a blank wait. Replace as content arrives.
 - Let people do other things while content loads in background.
 - Long loads: offer tips/hints; estimate remaining time so content neither cuts off nor repeats.
@@ -15,7 +15,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - watchOS: avoid loading indicators; but if content needs a second or two, an indicator beats a blank screen.
 
 
-## Onboarding
+## Onboarding (HIG: `onboarding`)
 - Fast, fun, optional; happens after launch, not part of it.
 - Teach through interactivity; prefer contextual tips (TipKit) placed near the relevant UI over one long flow.
 - Prerequisite onboarding must be brief and not require memorizing.
@@ -28,7 +28,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Permission requests belong in onboarding only if the app can't function without them; otherwise ask at first use.
 - Don't ask for ratings or purchases before people have experienced the app.
 
-## Feedback
+## Feedback (HIG: `feedback`)
 - Match delivery to significance: status passive and near the items; data-loss warnings interrupt.
 - Use multiple channels (color, text, sound, haptics) so it works silenced, not looking, or with VoiceOver.
 - Alerts only for critical, ideally actionable info.
@@ -37,7 +37,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Say when a command can't be carried out and why.
 - watchOS: avoid indeterminate indicators; say a notification will arrive when done.
 
-## Modality
+## Modality (HIG: `modality`)
 - Modal only with a clear benefit; keep tasks short and narrow.
 - No "app within an app": avoid view hierarchies; if subviews needed, one path, with no buttons mistakable for dismiss.
 - Full-screen modal for media, camera, in-depth multistep tasks.
@@ -46,7 +46,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Title the modal with its task.
 - Dismiss one modal before presenting another. Alerts may sit over modals; never more than one alert at once.
 
-## Searching
+## Searching (HIG: `searching`)
 - If search matters, give it a primary position (Notes: field in bottom toolbar; Photos/TV: dedicated tab).
 - One clear location for app-wide search; local filter-style search OK for distinct sections.
 - Show current scope (placeholder, scope bar, title).
@@ -55,7 +55,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Index content for Spotlight with metadata; CSImportExtension for custom file types; Quick Look generator; prefer system open/save views.
 
 
-## Settings
+## Settings (HIG: `settings`)
 - Defaults should suit most people; minimize number of settings.
 - Don't ask for what you can detect (controller, Dark Mode).
 - Never duplicate systemwide settings (accessibility, scrolling, authentication).
@@ -66,7 +66,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - macOS: Settings item in App menu (document options in File menu); no settings button in window toolbar. Window: noncustomizable, always-visible toolbar of panes with active button indicated; title = current pane, or "App Name Settings" if single pane; reopen last-viewed pane; dim minimize and maximize buttons.
 - watchOS: no custom settings in system Settings; put few options at bottom of main view or in a More menu.
 
-## Entering data
+## Entering data (HIG: `entering-data`)
 - Get data from system/permission instead of asking; prefill reasonable defaults.
 - Label clearly ("Email") or prompt ("username@company.com").
 - Secure field for sensitive data (SecureField; tvOS isSecureDigitEntry).
@@ -76,7 +76,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Enable Next/Continue only after required data is entered.
 - macOS (incl. iOS apps on Mac): expansion tooltip for truncated field text.
 
-## Managing accounts
+## Managing accounts (HIG: `managing-accounts`)
 - Require an account only if core functionality needs it; delay sign-in as long as possible; explain benefits in sign-in view.
 - Use Sign in with Apple; otherwise (iOS, iPadOS, macOS, visionOS) prefer passkeys. If passwords, require two-factor.
 - Name the method ("Sign In with Face ID", not "Sign In"); mention only methods available on the device (LABiometryType).
@@ -88,14 +88,14 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - tvOS: minimal input; prefer another device for sign-up/auth; don't ask profile every user switch.
 - watchOS: Keychain via iCloud sync.
 
-## Offering help
+## Offering help (HIG: `offering-help`)
 - Tie help to the current task; easy to dismiss. Inline view for 1–2 step tasks, tutorial for complex ones.
 - Platform-correct terms (no "click" on iPhone, no "tap" for a Mac menu item); match the input device in use.
 - Don't explain standard components.
 - Tips (TipKit): popover (preserve flow), inline (keep surroundings visible), annotation-style (points to element), hint-style (not tied to UI). Only for features of 3 actions or fewer; 1–2 sentences; action-oriented; no promotion. Eligibility rules; cadence e.g. once every 24 hours. Filled symbol variant; don't duplicate a symbol already adjacent. Buttons may link to settings/more info.
 - macOS/visionOS tooltips (help(_:)): describe only that control; start with a verb ("Restore default settings"); don't repeat control name; max about 60–75 characters; fragments, drop articles; sentence case; no ending punctuation on sentences unless app style requires; may vary by state.
 
-## Charting data
+## Charting data (HIG: `charting-data`)
 - Chart to highlight important info; otherwise use a list/table.
 - Keep simple; progressive disclosure for detail.
 - Accessibility labels for values/components plus accessibility elements for interaction; a headline doesn't replace labels.
@@ -104,7 +104,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Size to functionality; small glanceable versions can expand.
 - Consistent type and style across similar charts; same dataset keeps chart type, colors, annotations, layout.
 
-## Charts
+## Charts (HIG: `charts`)
 - Swift Charts. Bars compare/sum; lines show trends; points show distribution/outliers; combine when clearer.
 - Fixed axis range for meaningful bounds (battery 0–100%), dynamic otherwise. Bar charts often start at zero; don't force zero where it hides differences (heart rate). Familiar tick steps (0, 5, 10 not 1, 6, 11). Restrained grid lines.
 - Descriptive titles; summarize the main message in text. Data is most prominent. Compact: maximize plot width; short Y labels.
@@ -114,7 +114,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Align leading edge with other views (Y axis may go trailing).
 - watchOS: avoid complex interaction.
 
-## Writing
+## Writing (HIG: `writing`)
 - Consistent voice and term list; tone fits context. Plain, concise, jargon-free, not gendered.
 - Most important info first; split multiple ideas.
 - Verb labels ("Send", not "Let's do it!"); never "Click here".
@@ -128,7 +128,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Text fields: label all, hint/placeholder ("name@example.com"), errors beside field.
 
 
-## Inclusion
+## Inclusion (HIG: `inclusion`)
 - Address people as "you", not "the user"/"the player"; reserve "we/our" for the company (Writing advises avoiding "we").
 - Define technical terms; no colloquialisms ("peanut gallery", "grandfathered in"); careful with humor.
 - Avoid unnecessary gender ("Subscribers can post recipes..."); nongendered figures; let people customize avatars; if gender required, offer nonbinary, self-identify, decline to state.
@@ -136,7 +136,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - People-first language about disability; no disability as negative metaphor; support VoiceOver, captions, Switch Control, Speak Screen.
 - Internationalize; check color meaning per locale.
 
-## Right to left
+## Right to left (HIG: `right-to-left`)
 - System frameworks flip automatically; mirror alignment otherwise.
 - Paragraphs (3+ lines) align by their language; 1–2 line blocks by UI direction; list items all same alignment.
 - Never reverse digits within a number; reverse numeral sequences that show progress/order.
@@ -145,7 +145,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Don't flip photos/artwork (make new versions if direction-dependent); reverse order of ordered images.
 - Flip text/reading-direction and forward/back motion icons (e.g., speaker waves); don't flip logos, universal marks (checkmark), real-world objects (clock); keep slash and tool handedness; localize icons containing text.
 
-## Branding
+## Branding (HIG: `branding`)
 - Accent color sparingly: not broadly on controls; reserve for primary actions and status (unread badges, selected tab icon).
 - Put brand color in the content layer, scrolling beneath Liquid Glass controls.
 - Custom font OK for headlines/subheads if legible with Dynamic Type and Bold Text; system font for body/captions.
@@ -154,7 +154,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Brand voice in writing.
 
 
-## Generative AI
+## Generative AI (HIG: `generative-ai`)
 - Keep people in control: dismiss, revert, retry; handle sensitive content carefully; clearly identify where AI is used; never pass AI off as human; meet regional disclosure law.
 - Don't infer personal/cultural traits; ask. Test with diverse users.
 - Use only where value is clear; provide non-AI fallback when possible; app works when AI unavailable or declined.
@@ -171,7 +171,7 @@ Web notes: "launch" on the web is first paint, so render the shell and placehold
 - Consider multiple distinct alternatives.
 - Voluntary, non-interrupting feedback (thumbs up/down, detailed option). Keep model swappable; retest on model updates.
 
-## Machine learning
+## Machine learning (HIG: `machine-learning`)
 - Decide role: critical/complementary, private/public, proactive/reactive, visible/invisible, dynamic/static. Proactive and sensitive features need higher quality.
 - Explicit feedback: only when necessary, voluntary; describe consequences ("Suggest less pop music"), avoid "dislike"; no icon-only options; act immediately and persist.
 - Implicit feedback: protect data, disclose sharing and offer limits; keep room for exploration; multiple signals; withhold sensitive suggestions; favor recent; update on a cadence matching expectations; UI changes skew signals.

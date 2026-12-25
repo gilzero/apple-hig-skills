@@ -69,7 +69,7 @@ When you give design advice, tie each decision to the rule behind it in a few wo
 | `references/technologies.md` | Sign in with Apple, Apple Pay, In-App Purchase, generative AI features, machine learning, iCloud, Wallet, HealthKit, Maps, SharePlay, VoiceOver |
 | `references/other-platforms.md` | Games, tvOS and visionOS in brief |
 
-The references are condensed. For anything they do not settle, read Apple's own text:
+The references are condensed, and each section heading names its HIG page slug, ready to cite or to pass to the script. For anything they do not settle, read Apple's own text:
 
 ```bash
 python3 scripts/hig_page.py list                  # all page slugs

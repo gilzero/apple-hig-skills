@@ -1,0 +1,7 @@
+# @file: ruff.toml
+# @desc: ruff settings for bundled scripts
+
+# The bundled scripts must run on the stock macOS python3.
+target-version = "py39"
+line-length = 200
+extend-exclude = ["workspaces"]

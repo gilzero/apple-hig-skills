@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Deciding what the watch app is · Layout and type · Navigation · Controls on the watch · What watchOS does not have · Designing for watchOS · Complications · Always On · Watch faces · Digital Crown · Workouts · Activity rings
 
-## Deciding what the watch app is
+## Deciding what the watch app is (HIG: `designing-for-watchos`)
 
 A watch app is not a small phone app. Interactions last seconds, at arm's length, often while moving, and people meet the app through its complication, Smart Stack widget, notifications and Siri more often than by opening it. Start from those:
 
@@ -14,7 +14,7 @@ A watch app is not a small phone app. Interactions last seconds, at arm's length
 
 Cut everything else. Text entry, long lists, settings and browsing stay on the phone.
 
-## Layout and type
+## Layout and type (HIG: `layout`, `typography`)
 
 - Default text 16 pt, minimum 12 pt. SF Compact is the system font; complications use SF Compact Rounded. Dynamic Type applies; text must enlarge to at least 140%.
 - Hit targets 44×44 pt, minimum 28×28.
@@ -26,7 +26,7 @@ Cut everything else. Text entry, long lists, settings and browsing stay on the p
 - Avoid loading indicators; if content takes a second or two, an indicator is better than a blank screen. For long work, say a notification will follow.
 - Images: @2x; avoid transparency except in template images.
 
-## Navigation
+## Navigation (HIG: `tab-views`, `toolbars`)
 
 - Keep the hierarchy shallow. Three shapes cover almost everything: a vertical `TabView` of full-screen pages turned with the Digital Crown; a list leading to details; a `NavigationSplitView` that opens on the most relevant detail.
 - Prefer vertical scrolling and vertical paging. One screen per page where possible; variable-height pages go after fixed-height ones.
@@ -35,7 +35,7 @@ Cut everything else. Text entry, long lists, settings and browsing stay on the p
 - Double tap (Series 9 and later, Ultra 2 and later) scrolls lists and advances vertical tabs; otherwise it triggers the view's primary action, so assign that to the most-used button, and order notification actions so the first nondestructive one is the common one.
 - Every Digital Crown interaction also works by touch.
 
-## Controls on the watch
+## Controls on the watch (HIG: `pickers`, `sliders`, `text-fields`)
 
 - Pickers use the Digital Crown wheel style; long lists use the navigation-link style.
 - Sliders are stepped or continuous with plus and minus buttons.
@@ -49,7 +49,7 @@ Cut everything else. Text entry, long lists, settings and browsing stay on the p
 
 Tab bars, sidebars, popovers, context menus, edit menus, pop-up and pull-down buttons, segmented controls, steppers, collections, disclosure controls, boxes, activity views, web views, color wells, Control Center controls, SharePlay, multitasking, undo and redo, printing, full screen mode, and custom entries in the system Settings app. Put the few settings you need at the bottom of the main view.
 
-## Designing for watchOS
+## Designing for watchOS (HIG: `designing-for-watchos`)
 - Viewing distance: about 1 foot. Interactions are short (under a minute). Complications, notifications and Siri are often used more than the app.
 - Support quick, glanceable, single-screen interactions; targeted action in one or two gestures.
 - Minimize navigation hierarchy depth; use Digital Crown for vertical scrolling and screen switching.
@@ -59,7 +59,7 @@ Tab bars, sidebars, popovers, context menus, edit menus, pop-up and pull-down bu
 - App must function independently, complementing its notifications and complications.
 - Inputs: Digital Crown, tap/swipe/drag, Action button, shortcuts, sensors.
 
-## Complications
+## Complications (HIG: `complications`)
 Platform: watchOS only (not iOS, iPadOS, macOS, tvOS, visionOS). Prefer WidgetKit for watchOS 9+; ClockKit only for older.
 Rules
 - Show essential, dynamic content; static launcher complications lose their slot.
@@ -89,7 +89,7 @@ Legacy (ClockKit) templates, 38 to 45-49mm ranges; no wearer color
 - Extra large: ring 63-79; simple/placeholder 91-121; stack 78x42 to 103.5x53.5.
 - In stack sizes, width is a maximum.
 
-## Always On
+## Always On (HIG: `always-on`)
 Platforms: iOS (page names iPhone 14 Pro and 14 Pro Max) and watchOS. Not iPadOS, macOS, tvOS, visionOS.
 - iPhone shows Lock Screen items (widgets, Live Activities) when set down face up; Watch keeps the app UI while frontmost or in a background session; notifications show on both.
 - Redact sensitive data (bank balances, health data, notification content).
@@ -98,14 +98,14 @@ Platforms: iOS (page names iPhone 14 Pro and 14 Pro Max) and watchOS. Not iPadOS
 - Updates infrequent and subtle (e.g. score changes only).
 - Ease motion to rest; don't stop it instantly.
 
-## Watch faces
+## Watch faces (HIG: `watch-faces`)
 watchOS only. Faces (with complications) are shareable (watchOS 7+) from app, website, Messages, Mail, social.
 - Show a preview of each shared face (email it from the iOS Watch app; illustrated or Apple hardware bezel).
 - Aim to cover all Watch devices. Series 4+ faces include California, Chronograph Pro, Gradient, Infograph, Infograph Modular, Meridian, Modular Compact, Solar Dial; Explorer: Series 3 cellular+. Label supported devices.
 - Incompatible face on Series 3 or earlier returns an error: offer an alternative configuration immediately instead of showing the error.
 - People without your app are prompted to install it.
 
-## Digital Crown
+## Digital Crown (HIG: `digital-crown`)
 Platforms: watchOS, visionOS. Not iOS, iPadOS, macOS, tvOS.
 - watchOS 10+: primary navigation input (Smart Stack, Home Screen, vertically paginated tabs, lists, variable-height pages).
 - Apps cannot respond to Crown presses (system reserved).
@@ -115,7 +115,7 @@ Platforms: watchOS, visionOS. Not iOS, iPadOS, macOS, tvOS.
 - Keep default linear detents unless they clash with your animation (then turn off); tables with very uneven row heights should use linear, not row-based, detents.
 - visionOS: volume, immersion amount, recenter, Accessibility settings, exit app; apps don't get direct Crown input (change log 2023).
 
-## Workouts
+## Workouts (HIG: `workouts`)
 Platforms: iOS, iPadOS, watchOS. Not macOS, tvOS, visionOS.
 - During a session show the key metrics (elapsed/remaining time, calories, distance) and relevant controls (lap/interval).
 - Don't show irrelevant content (workout list, other app areas) during a workout.
@@ -126,7 +126,7 @@ Platforms: iOS, iPadOS, watchOS. Not macOS, tvOS, visionOS.
 - Sessions of only a few seconds: discard or ask whether to record.
 - In motion: large type, high contrast, most important info easiest to read.
 
-## Activity rings
+## Activity rings (HIG: `activity-rings`)
 Platforms: watchOS (always 3 rings), iOS (`HKActivityRingView`; 3 rings with paired Watch, Move only without), iPadOS. Not macOS, tvOS, visionOS.
 - Only for Move, Exercise, Stand. Never replicate, modify, or show other data; never show Move/Exercise/Stand in another ring-like element.
 - One person only; label whose (name, photo, avatar).

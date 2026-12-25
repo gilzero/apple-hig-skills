@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: What makes a Mac app · Bringing an iPhone or iPad design to the Mac · Mac with a touch display · Windows · The menu bar · Dock menus · Outline views · Column views · Panels · Tab views · Token fields · Combo boxes · Rating indicators · Path controls · Mac Catalyst
 
-## What makes a Mac app
+## What makes a Mac app (HIG: `designing-for-macos`)
 
 People sit at a Mac, with a large display (often several), a keyboard and a pointer, for anything from a quick task to hours of focused work, with many apps open.
 
@@ -37,7 +37,7 @@ People sit at a Mac, with a large display (often several), a keyboard and a poin
 
 Never ship the iPad layout unchanged inside a Mac window.
 
-## Mac with a touch display
+## Mac with a touch display (HIG: `designing-for-macos`, `gestures`, `pointing-devices`)
 
 Guidance added October 28, 2026 (pages `designing-for-macos`, `gestures`, `pointing-devices`).
 
@@ -48,7 +48,7 @@ Guidance added October 28, 2026 (pages `designing-for-macos`, `gestures`, `point
 - In a sidebar, tapping a header or row reveals its hidden controls; the first tap on a hidden control only reveals it and the second activates it.
 - Gestures: tap selects, double tap opens, one-finger slide scrolls, pinch zooms, touch and hold opens the context menu, touch and hold then drag moves.
 
-## Windows
+## Windows (HIG: `windows`)
 - Primary window (main navigation/content) vs auxiliary (one task, no app navigation, has close button).
 - Adapt fluidly to any size. Don't open new windows by default unless it makes sense; offer "open in new window" via context menu or File menu (`OpenWindowAction`).
 - **Don't build custom window frames/controls** or imitate them. Say "window", not "scene".
@@ -57,7 +57,7 @@ Guidance added October 28, 2026 (pages `designing-for-macos`, `gestures`, `point
 - visionOS: default window 1280x720 pt, placed about 2 m away (appears about 3 m wide). Keep glass background; set min and max sizes; minimize 3D depth (use a volume). Volumes: at most one extra ornament preferred, not on same edge as toolbar/tab bar.
 - Not supported in iOS, tvOS, watchOS.
 
-## The menu bar
+## The menu bar (HIG: `the-menu-bar`)
 - Order: App, File, Edit, Format, View, app-specific, Window, Help. macOS adds Apple menu (leading) and extras (trailing).
 - Use system default menus/order. **Always show all items; disable, don't hide.** Standard icons and standard shortcuts; custom shortcuts only when necessary. Prefer one-word menu titles (else title case). **All commands must be in the menu bar.**
 - App menu order: About AppName (name ≤16 characters, no version; separator after), Settings… (app-level only; document settings go in File), app-specific items, Services, Hide AppName, Hide Others, Show All, Quit AppName (Option: Quit and Keep Windows).
@@ -73,47 +73,47 @@ Guidance added October 28, 2026 (pages `designing-for-macos`, `gestures`, `point
 - macOS extras (`MenuBarExtra`): symbol/template icon (black and clear), bar height **24 pt**; **show a menu, not a popover** (unless too complex); user opts in (may offer at setup); don't rely on visibility; also offer a Dock menu.
 - Not supported in iOS, tvOS, visionOS, watchOS.
 
-## Dock menus
+## Dock menus (HIG: `dock-menus`)
 - Secondary-click Dock icon. Every custom item also available elsewhere. High-value items: open/recent windows, actions useful when app isn't frontmost (e.g. new mail, compose).
 - iOS/iPadOS equivalent: Home Screen quick actions.
 
-## Outline views
+## Outline views (HIG: `outline-views`)
 - Hierarchical data (non-hierarchical: table); often leading side of split view. Hierarchy in first column only.
 - Headings: title case, no punctuation or trailing colon; required when multi-column.
 - Click to sort (again to reverse, per hierarchy level); resizable columns; disclosure triangles, Option-click expands all; **persist expansion state**.
 - Consider alternating rows, single-click edit (double-click may open), middle truncation, toolbar search field.
 
-## Column views
+## Column views (HIG: `column-views`)
 - Deep hierarchy with frequent back-and-forth and no sorting need; else table. Root in first column; preview/info for leaf items; resizable columns.
 - iPadOS/visionOS: use a split view.
 
-## Panels
+## Panels (HIG: `panels`)
 - Floating supplementary controls/inspector for the active window. Info window with fixed content = regular window. Elsewhere use a modal view.
 - Prefer sliders/steppers over typing or item selection.
 - Title: short noun phrase, title case. Show all panels when app is active, hide when inactive. Keep out of Window menu's documents list; avoid minimize button.
 - Menu items: "Show Fonts", "Show Inspector" without "panel".
 - HUD (`hudWindow`): prefer standard panels; HUD only for media apps, when a standard panel would obscure content, and without controls (only disclosure triangle matches). Keep style across modes, sparing color, small.
 
-## Tab views
+## Tab views (HIG: `tab-views`)
 - Closely related panes; a pane's controls affect only that pane. Labels: nouns, title case.
 - **No more than six tabs** (page also says for six or more consider another design, e.g. pop-up menu). Don't use a pop-up button to switch tabs unless too many panes.
 - Tabs at top; usually inset with window-body margin. `NSTabView`.
 - Not supported in iOS, iPadOS, tvOS, visionOS; on iOS/iPadOS use a segmented control (for app sections use a tab bar).
 
-## Token fields
+## Token fields (HIG: `token-fields`)
 - Text becomes selectable/draggable tokens (e.g. recipients). Comma tokenizes by default; consider Return too. Token context menu for options. Suggestions are immediate by default; consider a delay.
 
-## Combo boxes
+## Combo boxes (HIG: `combo-boxes`)
 - Text field + pull-down; custom values aren't added to list. Meaningful default from the list; introductory label (title case, colon); items no wider than the field.
 
-## Rating indicators
+## Rating indicators (HIG: `rating-indicators`)
 - Stars by default; whole symbols only (rounds), fixed spacing. Allow inline editing; custom symbols must read clearly.
 - Not supported in iOS, iPadOS, or other non-macOS platforms.
 
-## Path controls
+## Path controls (HIG: `path-controls`)
 - Standard (linear, hides middle items) or pop up; editable allows drag (pop up adds Choose). Window body only, not toolbar or status bar.
 
-## Mac Catalyst
+## Mac Catalyst (HIG: `mac-catalyst`)
 Platforms: iPadOS to macOS.
 - Good candidates support drag and drop, keyboard navigation/shortcuts, resizable multitasking, multiple scenes. Poor fit: apps dependent on gyroscope, accelerometer, rear camera, HealthKit, ARKit, or handwriting/marking/navigation.
 - Automatic: pointer and focus, window management, toolbars, text editing/context menus, file management, menu bar, Settings.

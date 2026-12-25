@@ -18,7 +18,7 @@ Two cautions shape everything here:
 
 1. **Establish the brief.** What is the product, who uses it on what (phone browser, Home Screen web app, desktop Safari, a web view inside a native app), and is this a new build, a restyle or a review? Read the project's stack and existing styles before proposing anything, and work inside its framework and conventions.
 2. **Read `references/layout-and-navigation.md`** for structure and markup, and the other references as the task calls for them (table below).
-3. **Building or restyling: start from `assets/hig.css`.** It holds the type scale, system colors in all four appearances, semantic colors, materials, safe-area variables and the settings media queries. Copy it into the project (or port the variables into the project's theme, such as a Tailwind `@theme` block) and build on the variables instead of hard-coding values. For a single-file page the core is the `:root` block, the four settings queries, the `html` and `body` rules and `.hig-glass`.
+3. **Building or restyling: start from `assets/hig.css`.** It holds the type scale, system colors in all four appearances, semantic colors, materials, safe-area variables and the settings media queries. Copy it into the project (or port the variables into the project's theme, such as a Tailwind `@theme` block) and build on the variables instead of hard-coding values. Its rules sit in a cascade layer named `hig`, so anything the project writes outside a layer overrides them. For a single-file page the core is the `:root` block, the four settings queries, the Dynamic Type rule, the `html` and `body` rules and `.hig-glass`.
 4. **Structure first**: navigation container per width, where the primary action goes, then content. Then type, color and materials. Then states, motion and settings.
 5. **Check** against the checklist at the end, in a narrow and a wide viewport, light and dark, and say what you could not verify (a real device, a screen reader).
 
@@ -33,13 +33,13 @@ Explain decisions by the rule behind them and name the HIG page. When a request 
 | Points | CSS px, one to one |
 | Size classes (compact, regular) | Width media queries for the app shell, container queries for components inside it; never user-agent or device checks |
 | Safe area | `viewport-fit=cover` plus `env(safe-area-inset-*)` on anything fixed or touching an edge |
-| Dynamic Type | `font: -apple-system-body` on `html`, for iPhone and iPad only (on the Mac the keyword is 13px), with sizes as multiples of `--hig-pt`; `hig.css` has the recipe. Zoom never disabled; layout reflows at 200% |
+| Dynamic Type | `font: -apple-system-body` on `:root`, for iPhone and iPad only (on the Mac the keyword is 13px), with sizes as multiples of `--hig-pt`; `hig.css` has the recipe. Zoom never disabled; layout reflows at 200% |
 | System fonts | `font-family: system-ui, -apple-system`; `ui-rounded`, `ui-serif`, `ui-monospace`. Never ship the SF or New York font files |
 | Text styles | The `--hig-*` scale: body 17/22, headline 17/22 semibold, title 28/34 down to caption 11/13 |
 | System and semantic colors | The `--hig-*` color variables: label levels, fills, backgrounds, separator, and one accent |
 | Dark Mode | `color-scheme: light dark` and `prefers-color-scheme`; follow the system by default |
 | Increase Contrast | `prefers-contrast: more` with stronger colors and opaque surfaces |
-| Reduce Transparency | `prefers-reduced-transparency: reduce` turns glass solid |
+| Reduce Transparency | `prefers-reduced-transparency: reduce` turns glass solid. Safari does not support this query (checked December 2026), so on iPhone and Mac the setting never reaches the page: keep text on glass readable by default, and make glass near solid under `prefers-contrast: more`, which Safari does report |
 | Reduce Motion | `prefers-reduced-motion: reduce` replaces movement with fades |
 | Liquid Glass | `backdrop-filter` blur and saturation, a hairline highlight edge and a soft shadow, on floating controls only |
 | Scroll edge effect | `.hig-scroll-edge`: a fixed strip that fades and lightly blurs content passing under a bar, instead of an opaque bar |
@@ -65,7 +65,7 @@ Explain decisions by the rule behind them and name the HIG page. When a request 
 
 **Type.** System font, the HIG scale, weights Regular to Bold (never Light or Thin). Hierarchy from weight, size and label color level. Everything scales with the reader's text size and reflows instead of truncating.
 
-**Color.** Semantic variables by role, one accent that means "interactive", used sparingly. Text contrast at least 4.5:1 (3:1 for 18px and up, or bold); check with `python3 scripts/contrast.py <text> <background>`. Apple's system colors are fill colors and sit near 3.5:1 as text on white, so colored labels and links use `--hig-accent-text` and `--hig-destructive-text`, and white text goes on `--hig-accent-fill`. Never color alone for state. Follow the system appearance; if the product must offer a theme switch, default it to "System". Dark is not an inversion: surfaces in front get lighter.
+**Color.** Semantic variables by role, one accent that means "interactive", used sparingly. Text contrast at least 4.5:1 (3:1 for 18px and up, or bold); check with `python3 scripts/contrast.py <text> <background>`, which takes hex or `rgb()` values and shows a translucent background over white and over black. Apple's system colors are fill colors and sit near 3.5:1 as text on white, so colored labels and links use `--hig-accent-text` and `--hig-destructive-text`, white text goes on `--hig-accent-fill`, and text on a gray fill uses `--hig-label`. Never color alone for state. Follow the system appearance; if the product must offer a theme switch, default it to "System". Dark is not an inversion: surfaces in front get lighter.
 
 **Respect settings.** Six queries every time: `prefers-color-scheme`, `prefers-contrast`, `prefers-reduced-transparency`, `prefers-reduced-motion`, `(hover: hover)`, `(pointer: coarse)`. `assets/hig.css` wires the first four to the variables.
 
@@ -89,7 +89,7 @@ Explain decisions by the rule behind them and name the HIG page. When a request 
 | `references/patterns-and-writing.md` | Flows and copy: loading, onboarding, feedback, modality, search, settings, forms, accounts, help, charts, writing style, inclusion, right-to-left, branding, generative AI features |
 | `assets/hig.css` | The tokens. Read it before writing any color, type or material values |
 
-For anything these do not settle, read Apple's text directly. The site is a JavaScript app, so fetch pages with the bundled script, not by URL:
+Each section heading in the references names its HIG page slug, ready to cite or to pass to the script. For anything the references do not settle, read Apple's text directly. The site is a JavaScript app, so fetch pages with the bundled script, not by URL:
 
 ```bash
 python3 scripts/hig_page.py list                # all page slugs

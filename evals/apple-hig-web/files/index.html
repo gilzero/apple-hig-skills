@@ -1,0 +1,79 @@
+<!-- @file: index.html -->
+<!-- @desc: Brewlog coffee journal web app -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Brewlog</title>
+<style>
+@font-face { font-family: "SF Pro Text"; src: url("/fonts/SF-Pro-Text-Regular.woff2"); }
+@font-face { font-family: "SF Pro Text"; font-weight: 200; src: url("/fonts/SF-Pro-Text-Thin.woff2"); }
+html { font-size: 14px; }
+body { margin: 0; font-family: "SF Pro Text"; font-weight: 200; color: #8a8a8e; background: #fff; }
+.header { position: fixed; top: 0; left: 0; right: 0; height: 44px; background: #5b21b6; color: #fff; border-bottom: 1px solid #000; display: flex; align-items: center; }
+.header .back { font-size: 12px; margin-left: 8px; }
+.header h1 { font-size: 16px; flex: 1; text-align: center; }
+.header .act { width: 22px; height: 22px; margin-right: 4px; background: #f97316; border-radius: 4px; }
+.main { height: 100vh; overflow: auto; padding: 44px 12px 50px; }
+.card { background: rgba(255,255,255,.3); backdrop-filter: blur(30px); border-radius: 16px; margin: 8px 0; padding: 10px; width: 351px; }
+.card .title { font-size: 13px; }
+.card .meta { font-size: 9px; color: #c7c7cc; }
+.card .actions { display: none; }
+.card:hover .actions { display: block; }
+.card .actions span { font-size: 10px; margin-right: 2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot.good { background: #34c759; } .dot.bad { background: #ff3b30; }
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; height: 50px; background: #fff; border-top: 1px solid #ccc; display: flex; }
+.tabbar div { flex: 1; text-align: center; line-height: 50px; font-size: 20px; }
+.tabbar .disabled { opacity: .3; pointer-events: none; }
+input { font-size: 12px; border: 0; border-bottom: 1px solid #eee; width: 100%; outline: none; }
+.modal { position: fixed; inset: 0; background: #fff; display: none; }
+.toast { position: fixed; top: 60px; left: 20px; right: 20px; background: #ff3b30; color: #fff; animation: fade 2s forwards; }
+@keyframes fade { to { opacity: 0; } }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="back" onclick="history.back()">Back</div>
+  <h1>Brewlog</h1>
+  <div class="act" onclick="filter()"></div>
+  <div class="act" onclick="share()"></div>
+  <div class="act" onclick="openSettings()"></div>
+</div>
+<div class="main">
+  <input placeholder="Search">
+  <div class="card">
+    <div class="title">Ethiopia Guji <span class="dot good"></span></div>
+    <div class="meta">V60 · 15g · 2:45</div>
+    <div class="actions"><span onclick="edit(1)">✎</span><span onclick="if(confirm('Are you sure?')) del(1)">🗑</span></div>
+  </div>
+  <div class="card">
+    <div class="title">Colombia Huila <span class="dot bad"></span></div>
+    <div class="meta">Aeropress · 14g · 1:50</div>
+    <div class="actions"><span onclick="edit(2)">✎</span><span onclick="if(confirm('Are you sure?')) del(2)">🗑</span></div>
+  </div>
+</div>
+<div class="tabbar">
+  <div onclick="go('log')">☕</div>
+  <div onclick="openAdd()">➕</div>
+  <div onclick="go('beans')">🫘</div>
+  <div class="disabled">📊</div>
+  <div onclick="go('me')">👤</div>
+  <div onclick="go('more')">⋯</div>
+</div>
+<div class="modal" id="add">
+  <input placeholder="Bean name" autofocus>
+  <input placeholder="Dose (g)">
+  <input placeholder="Email" >
+  <div onclick="save()" style="color:#ff3b30;font-size:11px">Submit</div>
+</div>
+<div class="toast">Error: Invalid input!</div>
+<script>
+if (/iPhone/.test(navigator.userAgent)) document.body.classList.add('iphone');
+window.onload = () => { Notification.requestPermission(); };
+</script>
+</body>
+</html>

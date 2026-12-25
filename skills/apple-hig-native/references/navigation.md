@@ -16,7 +16,7 @@ Contents: Choosing the structure · Tab bars · Sidebars · Split views · Toolb
 
 Tabs are for navigation, toolbars for actions on the current view, and they are never swapped. A sidebar needs space; where space is short, a tab bar is the better navigation control, and `sidebarAdaptable` gives both.
 
-## Tab bars
+## Tab bars (HIG: `tab-bars`)
 
 - Navigation only. Never put an action (compose, add) in a tab bar; that belongs in a toolbar.
 - Keep the tab bar visible throughout the app. Hide it only under a modal.
@@ -30,7 +30,7 @@ Tabs are for navigation, toolbars for actions on the current view, and they are 
 - iPhone Duo: the tab bar moves to the side on the outer display and on the inner display in landscape. See `iphone-duo.md`.
 - macOS: top-level navigation is a sidebar; a `sidebarAdaptable` tab view presents as one. watchOS: not supported.
 
-## Sidebars
+## Sidebars (HIG: `sidebars`)
 
 - Leading side; navigates between areas or top-level collections. On iOS and iPadOS consider a tab bar first.
 - At most two levels of hierarchy. Deeper than that, add a content list column between the sidebar and the detail.
@@ -42,7 +42,7 @@ Tabs are for navigation, toolbars for actions on the current view, and they are 
 - macOS: row height follows the system sidebar icon size setting (small, medium, large). Collapse the sidebar automatically as the window narrows. Nothing critical at the bottom of the sidebar.
 - watchOS: not supported.
 
-## Split views
+## Split views (HIG: `split-views`)
 
 - Keep the current selection highlighted in every pane that leads to the detail.
 - Use in regular width. In compact width a split view collapses to a single column stack.
@@ -51,7 +51,7 @@ Tabs are for navigation, toolbars for actions on the current view, and they are 
 - watchOS: shows either list or detail full screen. Open on the most relevant detail; put multiple detail pages in a vertical tab view.
 - Support drag and drop between panes.
 
-## Toolbars
+## Toolbars (HIG: `toolbars`)
 
 A toolbar holds the view's title, navigation controls (back, sidebar toggle, search) and actions. On iOS the top toolbar is what used to be called the navigation bar.
 
@@ -75,7 +75,7 @@ Rules:
 - watchOS: buttons at `topBarLeading`, `topBarTrailing`, `bottomBar`; or a scrolling button revealed at the top with `primaryAction` for an important action that is not the view's main purpose.
 - Hiding bars for immersion is fine when contextual and reliably reversible.
 
-## Search
+## Search (HIG: `search-fields`, `searching`)
 
 - Placeholder text states what can be searched. Search as people type. Show recents and suggestions. Most relevant results first, grouped by category. Default to the broad scope and let people narrow with a scope bar or tokens.
 - iOS, three placements:
@@ -86,7 +86,7 @@ Rules:
 - watchOS: tapping the field opens full-screen text input.
 - One obvious place for app-wide search; let people clear history.
 
-## Sheets
+## Sheets (HIG: `sheets`)
 
 - For a scoped task tied to the current context. Long or complex flows belong in a full-screen modal (iOS, iPadOS) or a new window (macOS).
 - One sheet at a time. If a sheet leads to another, close the first.
@@ -99,7 +99,7 @@ Rules:
 - macOS: always modal to its window, but other windows stay usable. Pick a sensible default size. For repeated input and observation use a panel.
 - watchOS: full-screen, brief and occasional, never for navigation. Keep the default dismiss control or use a symbol.
 
-## Scroll views and scroll edge effects
+## Scroll views and scroll edge effects (HIG: `scroll-views`)
 
 - A scroll edge effect separates floating bars from the content scrolling behind them. It replaces opaque bar backgrounds.
 - Prefer the automatic style. Hard and soft styles exist for custom bars; test soft for legibility.
@@ -110,7 +110,7 @@ Rules:
 - Paged scrolling: show a page control and hide the scroll indicator on that axis.
 - watchOS: prefer vertical scrolling with the Digital Crown; use vertical tab views for pages, one screen per page where possible.
 
-## Buttons
+## Buttons (HIG: `buttons`)
 
 - Hit region at least 44×44 pt (60×60 on visionOS, 28×28 on Mac). Custom buttons need a press state.
 - One or two prominent buttons per view at most. Distinguish the preferred choice by style, never by size.

@@ -4,7 +4,7 @@ Condensed from Apple's Human Interface Guidelines (September–October 2026 edit
 
 Contents: Icons · App icons · SF Symbols · Images
 
-## Icons
+## Icons (HIG: `icons`)
 - Simple, familiar metaphors; consistent size, detail, stroke weight, perspective; match adjacent text weight; optically center (padding in asset).
 - No separate selected state for standard toolbars, tab bars, buttons.
 - Vector (PDF, SVG) for custom icons; accessibility labels; gender-neutral figures; text only if essential (localize; provide RTL flip for text-like glyphs). No Apple hardware replicas (use Apple resources/SF Symbols).
@@ -12,7 +12,7 @@ Contents: Icons · App icons · SF Symbols · Images
 - macOS document icons: folded top-right corner; keep that corner clear. Background fill sizes 512, 256, 128, 32, 16 px @1x and @2x. Center image = half the canvas: 256, 128, 32, 16 px @1x/@2x; about 10% margin (80% occupancy). Simplify small sizes (down to 16x16). Optional short term replaces extension (auto-capitalized).
 
 
-## App icons
+## App icons (HIG: `app-icons`)
 - Layered: background + foreground layer(s); system applies Liquid Glass (specular highlights, refraction, translucency).
 - Compose iOS/iPadOS/macOS/watchOS icons in Icon Composer (`Icon Composer` file) or provide flat PNG (system splits into two layers; glass applied only to large simple shapes, not text/thin lines). tvOS: 2–5 layers; visionOS: background + 1–2 layers, both as Xcode image stacks.
 - Don't pre-mask; supply square layers (rectangular for tvOS); center content (especially circular).
@@ -33,7 +33,7 @@ Contents: Icons · App icons · SF Symbols · Images
 - Color spaces: sRGB, Gray Gamma 2.2, Display P3 (not visionOS).
 - New: Oct 28, 2026 icon format options; Jun 8, 2026 Liquid Glass refinement; Jun 9, 2025 layered icons.
 
-## SF Symbols
+## SF Symbols (HIG: `sf-symbols`)
 - Never use SF Symbols (or confusingly similar art) in app icons, logos, trademarks. Newer symbols/features don't exist on older OSes.
 - Rendering modes: monochrome, hierarchical, palette, multicolor; use system colors; check legibility.
 - Gradients (SF Symbols 7+): single source color, best at large sizes.
@@ -44,7 +44,7 @@ Contents: Icons · App icons · SF Symbols · Images
 - Custom: start from template; consistent weight/alignment; negative side margins for badges; draw whole shapes with erase layers; use component library for badges/enclosures; accessibility labels; don't replicate or customize Apple product symbols.
 
 
-## Images
+## Images (HIG: `images`)
 - Scale factors: iPadOS, watchOS @2x; iOS @2x and @3x; visionOS @2x or higher; macOS, tvOS @1x and @2x.
 - Design at 1x with whole-value control points; asset catalog suffixes @1x/@2x/@3x.
 - Formats: de-interlaced PNG (raster); 8-bit palette PNG if 24-bit not needed; JPEG/HEIC photos; stereo HEIC spatial; PDF/SVG flat art.

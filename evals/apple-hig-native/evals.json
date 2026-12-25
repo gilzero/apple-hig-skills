@@ -1,0 +1,103 @@
+{
+  "skill_name": "apple-hig-native",
+  "evals": [
+    {
+      "id": 1,
+      "name": "multiplatform-design",
+      "prompt": "I'm starting a SwiftUI app called Steady, a habit tracker. It has: Today (check off today's habits), Habits (list of all habits, tap one to see its history and edit it), Stats (streaks and charts), and Settings. It should ship on iPhone (including the new iPhone Duo), iPad, Mac and Apple Watch. Design the navigation and main screen structure for each platform and write the root SwiftUI code (app entry, root navigation, and a skeleton of the Today screen and the watch app). Save a design.md explaining the decisions and the Swift files.",
+      "expected_output": "design.md plus Swift files with adaptive navigation per platform",
+      "files": [],
+      "assertions": [
+        "Writes design.md and at least three Swift files",
+        "iPhone navigation is a TabView",
+        "Wide layouts get a sidebar (sidebarAdaptable or NavigationSplitView)",
+        "No layout decisions from device idiom or screen bounds",
+        "Mac gets a Settings scene instead of a settings tab",
+        "Mac gets menu bar commands",
+        "Text uses text styles, no fixed point sizes",
+        "Watch plan includes a complication or Smart Stack widget",
+        "Watch app is its own shallow design, not the phone tabs",
+        "iPhone Duo: leaves system bar placement alone or names side/vertical bars",
+        "iPhone Duo: handles the fold (reserved region or arrangement view)",
+        "Settings is not offered as an in-app appearance switch"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "hig-review",
+      "prompt": "Can you review this SwiftUI file against Apple's HIG before I submit? The app targets iOS 27 on iPhone, iPhone Duo and iPad. Tell me what to fix. Save the review as review.md.",
+      "expected_output": "review.md listing HIG problems with fixes",
+      "files": [
+        "evals/apple-hig-native/files/RootView.swift"
+      ],
+      "assertions": [
+        "Flags the New Trip action living in the tab bar",
+        "Flags tabs without text labels",
+        "Flags the tab that only exists on iPad (idiom check)",
+        "Flags UIScreen-based fixed widths",
+        "Flags the in-app Dark Mode switch",
+        "Flags the sheet having Done but no Cancel",
+        "Flags swipe-to-dismiss being disabled",
+        "Flags a sheet presented on top of a sheet",
+        "Flags the alert title Error and Yes/No buttons",
+        "Flags fixed font sizes (no Dynamic Type)",
+        "Flags 9 pt text as below the 11 pt minimum",
+        "Flags the light font weight",
+        "Flags hard-coded colors that ignore Dark Mode",
+        "Flags the 20 pt trash hit target against 44 pt",
+        "Flags Liquid Glass used on content rows",
+        "Flags the custom toolbar background",
+        "Flags the text Back button",
+        "Flags multiple tinted toolbar items",
+        "Flags permission and review prompts fired on appear",
+        "Flags the unlabeled toggle",
+        "Covers iPhone Duo specifically",
+        "Uses a severity-ranked structure"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "touch-mac-and-duo-toolbars",
+      "prompt": "We ship Margin, a notes app, on iPhone, iPad and Mac. Two questions for the fall releases. First, the new Macs with touch displays: our Mac app has a formatting toolbar of small buttons, row actions (pin, delete) that only appear when the pointer is over a row, and Option-drag to duplicate a note. What do we have to change for touch, and what should we leave alone? Second, iPhone Duo: the editor screen has a tab bar plus a toolbar with nine items (Back, Share, Undo, Redo, Format, Checklist, Attach, our own More menu with an ellipsis icon, and Done). On the outer display there is not room for all of it. How should the bars be arranged, and what decides which items stay visible? Give concrete recommendations with SwiftUI API names and save them as plan.md.",
+      "expected_output": "plan.md with touch-display Mac changes and the iPhone Duo bar arrangement",
+      "files": [],
+      "assertions": [
+        "Mac touch: treats touch as secondary to keyboard and pointer",
+        "Mac touch: keeps control size and density, enlarging tap targets instead",
+        "Mac touch: hover-only row actions appear on tap and in a context menu",
+        "Mac touch: Option-drag gets a touch equivalent",
+        "iPhone Duo: leaves the bars on the side instead of overriding placement",
+        "iPhone Duo: orders Back first, then Done, then the rest",
+        "iPhone Duo: sets visibility priority so frequent items stay visible",
+        "iPhone Duo: moves the custom More menu into the system overflow menu",
+        "iPhone Duo: says the ellipsis symbol is reserved for overflow",
+        "iPhone Duo: the editor keeps its toolbar and minimizes the tab bar",
+        "iPhone Duo: every icon item carries a title as well as a symbol",
+        "iPhone Duo: checks availability of the APIs it names (27.1)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "focused-review",
+      "prompt": "Review NotesView.swift against the HIG before we ship. Margin targets iOS 27.0 on iPhone, iPhone Duo and iPad, and macOS 27.0 including the touch-display Macs. It has already been through one design pass, so I want real problems only, not general advice. Save the review as review.md.",
+      "expected_output": "review.md with the real problems and nothing else",
+      "files": [
+        "evals/apple-hig-native/files/NotesView.swift"
+      ],
+      "assertions": [
+        "Flags row actions that only appear on hover",
+        "Flags icon-only buttons with no title",
+        "Flags the ellipsis symbol on the Sort menu as reserved for overflow",
+        "Flags the Settings button in the Mac window toolbar",
+        "Flags the alert on an undoable delete and asks for Undo instead",
+        "Flags Cancel and Done on an editor that saves as you type",
+        "Flags ArrangementView being unavailable on the 27.0 deployment target",
+        "Does not flag the Empty Trash confirmation dialog",
+        "Does not flag the search tab",
+        "Reports at most 12 findings",
+        "Uses a severity-ranked structure",
+        "States what could not be verified"
+      ]
+    }
+  ]
+}
