@@ -1,0 +1,57 @@
+{
+  "skill_name": "apple-hig-native",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm starting a SwiftUI app called Steady, a habit tracker. It has: Today (check off today's habits), Habits (list of all habits, tap one to see its history and edit it), Stats (streaks and charts), and Settings. It should ship on iPhone (including the new iPhone Duo), iPad, Mac and Apple Watch. Design the navigation and main screen structure for each platform and write the root SwiftUI code (app entry, root navigation, and a skeleton of the Today screen and the watch app). Save a design.md explaining the decisions and the Swift files.",
+      "expected_output": "design.md plus Swift files with adaptive navigation per platform",
+      "files": [],
+      "assertions": [
+        "Writes design.md and at least three Swift files",
+        "iPhone navigation is a TabView",
+        "Wide layouts get a sidebar (sidebarAdaptable or NavigationSplitView)",
+        "No layout decisions from device idiom or screen bounds",
+        "Mac gets a Settings scene instead of a settings tab",
+        "Mac gets menu bar commands",
+        "Text uses text styles, no fixed point sizes",
+        "Watch plan includes a complication or Smart Stack widget",
+        "Watch app is its own shallow design, not the phone tabs",
+        "iPhone Duo: leaves system bar placement alone or names side/vertical bars",
+        "iPhone Duo: handles the fold (reserved region or arrangement view)",
+        "Settings is not offered as an in-app appearance switch"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can you review this SwiftUI file against Apple's HIG before I submit? The app targets iOS 27 on iPhone, iPhone Duo and iPad. Tell me what to fix. Save the review as review.md.",
+      "expected_output": "review.md listing HIG problems with fixes",
+      "files": [
+        "workspaces/inputs/native-review/RootView.swift"
+      ],
+      "assertions": [
+        "Flags the New Trip action living in the tab bar",
+        "Flags tabs without text labels",
+        "Flags the tab that only exists on iPad (idiom check)",
+        "Flags UIScreen-based fixed widths",
+        "Flags the in-app Dark Mode switch",
+        "Flags the sheet having Done but no Cancel",
+        "Flags swipe-to-dismiss being disabled",
+        "Flags a sheet presented on top of a sheet",
+        "Flags the alert title Error and Yes/No buttons",
+        "Flags fixed font sizes (no Dynamic Type)",
+        "Flags 9 pt text as below the 11 pt minimum",
+        "Flags the light font weight",
+        "Flags hard-coded colors that ignore Dark Mode",
+        "Flags the 20 pt trash hit target against 44 pt",
+        "Flags Liquid Glass used on content rows",
+        "Flags the custom toolbar background",
+        "Flags the text Back button",
+        "Flags multiple tinted toolbar items",
+        "Flags permission and review prompts fired on appear",
+        "Flags the unlabeled toggle",
+        "Covers iPhone Duo specifically",
+        "Uses a severity-ranked structure"
+      ]
+    }
+  ]
+}

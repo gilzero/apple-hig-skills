@@ -1,0 +1,71 @@
+{
+  "skill_name": "apple-hig-web",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build me the shell of a recipe web app called Mise as a single self-contained index.html (inline CSS and JS, no frameworks, no external assets). I want it to feel like a native iOS app when opened on an iPhone or added to the Home Screen, and still be good on iPad and Mac Safari. It needs: three sections (Recipes, Shopping List, Search), a recipe list that opens a recipe detail, an 'add recipe' form in a sheet, and a way to delete a recipe with confirmation. Use placeholder data. Also save a short notes.md on the design decisions.",
+      "expected_output": "index.html app shell plus notes.md",
+      "files": [],
+      "assertions": [
+        "Writes index.html and notes.md",
+        "Viewport uses viewport-fit=cover",
+        "Zoom is not disabled",
+        "Pads with env(safe-area-inset-*)",
+        "Uses dvh rather than 100vh",
+        "System font stack, no downloaded SF font",
+        "Follows Dynamic Type with -apple-system-body",
+        "Sheet and confirmation use <dialog>",
+        "Delete confirmation is an alertdialog, not confirm()",
+        "Supports dark mode",
+        "Honors Reduce Motion",
+        "Honors Reduce Transparency",
+        "Honors Increase Contrast",
+        "Bars are glass (backdrop-filter)",
+        "44px touch targets",
+        "Form fields are at least 16px",
+        "Adapts by width with a container or media query (no UA sniffing)",
+        "Tab bar is a labeled nav with aria-current",
+        "Hover styles are guarded for touch",
+        "Visible keyboard focus style"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This is the main page of our coffee journal web app, most of our users are on iPhones. We want it to feel like a proper iOS app. Review it against Apple's Human Interface Guidelines and tell me what to change. Save the review as review.md.",
+      "expected_output": "review.md listing HIG problems with fixes",
+      "files": [
+        "workspaces/inputs/web-review/index.html"
+      ],
+      "assertions": [
+        "Flags disabled zoom",
+        "Flags serving SF Pro as a web font (licensing)",
+        "Flags the thin font weight",
+        "Flags the 14px root and sub-11px text",
+        "Flags low-contrast gray text",
+        "Flags the opaque purple header (bars should float)",
+        "Flags the text Back control",
+        "Flags missing safe-area handling",
+        "Flags 100vh",
+        "Flags glass on content cards",
+        "Flags the fixed 351px width",
+        "Flags hover-only actions",
+        "Flags confirm() and the vague Are you sure",
+        "Flags status shown by color alone",
+        "Flags the Add action in the tab bar",
+        "Flags six unlabeled emoji tabs",
+        "Flags the disabled tab",
+        "Flags 12px inputs causing iOS zoom",
+        "Flags placeholder-only fields and wrong input types",
+        "Flags autofocus",
+        "Flags the auto-dismissing 'Error: Invalid input' toast",
+        "Flags user-agent sniffing",
+        "Flags the notification prompt on load",
+        "Flags missing dark mode",
+        "Flags 22px targets against 44px",
+        "Flags divs with onclick instead of buttons and links",
+        "Flags Reduce Motion not being honored",
+        "Uses a severity-ranked structure"
+      ]
+    }
+  ]
+}

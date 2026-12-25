@@ -1,0 +1,309 @@
+/* @file: hig.css */
+/* @desc: Apple HIG tokens for web */
+
+/*
+  Copy this file into the project and trim what you do not use.
+  1 pt in the HIG equals 1 CSS px. Type sizes are in rem so they follow the
+  reader's text size. System color values come from the HIG Color page
+  (September 2026). Label, fill, background and material values are close
+  approximations of the UIKit dynamic colors: Apple does not publish them and
+  asks apps not to depend on exact values, so treat them as a starting point.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* Typefaces: the installed system fonts, never a downloaded copy of SF. */
+  --hig-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --hig-font-rounded: ui-rounded, var(--hig-font);
+  --hig-font-serif: ui-serif, 'New York', Georgia, serif;
+  --hig-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /*
+    One HIG point. Type tokens are multiples of it, so the whole scale follows
+    the reader's text size: 1/16 rem normally, 1/17 rem where the root takes
+    its size from Dynamic Type (see the html rule below).
+  */
+  --hig-pt: calc(1rem / 16);
+
+  /* iOS and iPadOS text styles at the default (Large) size: size / leading in pt. */
+  --hig-large-title: calc(34 * var(--hig-pt)); --hig-large-title-lh: calc(41 * var(--hig-pt));
+  --hig-title1: calc(28 * var(--hig-pt)); --hig-title1-lh: calc(34 * var(--hig-pt));
+  --hig-title2: calc(22 * var(--hig-pt)); --hig-title2-lh: calc(28 * var(--hig-pt));
+  --hig-title3: calc(20 * var(--hig-pt)); --hig-title3-lh: calc(25 * var(--hig-pt));
+  --hig-headline: calc(17 * var(--hig-pt)); --hig-headline-lh: calc(22 * var(--hig-pt));
+  --hig-body: calc(17 * var(--hig-pt)); --hig-body-lh: calc(22 * var(--hig-pt));
+  --hig-callout: calc(16 * var(--hig-pt)); --hig-callout-lh: calc(21 * var(--hig-pt));
+  --hig-subhead: calc(15 * var(--hig-pt)); --hig-subhead-lh: calc(20 * var(--hig-pt));
+  --hig-footnote: calc(13 * var(--hig-pt)); --hig-footnote-lh: calc(18 * var(--hig-pt));
+  --hig-caption1: calc(12 * var(--hig-pt)); --hig-caption1-lh: calc(16 * var(--hig-pt));
+  --hig-caption2: calc(11 * var(--hig-pt)); --hig-caption2-lh: calc(13 * var(--hig-pt));
+
+  /* Controls and spacing. */
+  --hig-hit: 44px; /* touch target; never below 28px. With a fine pointer 36px suits a reading app, 28px a dense tool */
+  --hig-gap-bezeled: 12px; /* between controls that have a visible shape */
+  --hig-gap-plain: 24px; /* between controls that are bare text or icons */
+  --hig-margin: 16px;
+  --hig-radius-control: 12px;
+  --hig-radius-card: 20px;
+  --hig-radius-bar: 999px; /* floating bars are capsules */
+
+  /* Safe areas: zero unless the page opts in with viewport-fit=cover. */
+  --hig-safe-top: env(safe-area-inset-top, 0px);
+  --hig-safe-right: env(safe-area-inset-right, 0px);
+  --hig-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --hig-safe-left: env(safe-area-inset-left, 0px);
+
+  /* System colors: light. */
+  --hig-red: #ff383c; --hig-orange: #ff8d28; --hig-yellow: #ffcc00;
+  --hig-green: #34c759; --hig-mint: #00c8b3; --hig-teal: #00c3d0;
+  --hig-cyan: #00c0e8; --hig-blue: #0088ff; --hig-indigo: #6155f5;
+  --hig-purple: #cb30e0; --hig-pink: #ff2d55; --hig-brown: #ac7f5e;
+  --hig-gray: #8e8e93; --hig-gray2: #aeaeb2; --hig-gray3: #c7c7cc;
+  --hig-gray4: #d1d1d6; --hig-gray5: #e5e5ea; --hig-gray6: #f2f2f7;
+
+  /*
+    One accent per product. It marks interactivity, so never reuse it for plain text.
+    The system colors are fill colors: as text on a light background they sit
+    near 3.5:1. Use the -text variants for colored labels and links (5.4:1 on
+    white, 4.8:1 on the grouped gray), and put white text on --hig-accent-fill.
+  */
+  --hig-accent: var(--hig-blue);
+  --hig-accent-text: #0066d6;
+  --hig-accent-fill: #0066d6;
+  --hig-destructive: var(--hig-red);
+  --hig-destructive-text: #d70015;
+
+  /* Semantic colors: name the role, not the shade. */
+  --hig-label: #000000;
+  /* UIKit's secondary label is 0.6 alpha, about 3.4:1. Raised here to pass 4.5:1 on white and on gray. */
+  --hig-label-2: rgb(60 60 67 / 0.75);
+  --hig-label-3: rgb(60 60 67 / 0.3);
+  --hig-label-4: rgb(60 60 67 / 0.18);
+  --hig-separator: rgb(60 60 67 / 0.29);
+  --hig-fill: rgb(120 120 128 / 0.2);
+  --hig-fill-2: rgb(120 120 128 / 0.16);
+  --hig-fill-3: rgb(118 118 128 / 0.12);
+  --hig-bg: #ffffff; /* the page */
+  --hig-bg-2: #f2f2f7; /* a group inside the page */
+  --hig-bg-3: #ffffff; /* a group inside a group */
+  --hig-bg-grouped: #f2f2f7; /* a page made of inset grouped lists */
+  --hig-bg-grouped-2: #ffffff;
+
+  /* Materials: only for the floating control layer and overlays. */
+  --hig-material-thin: rgb(255 255 255 / 0.45);
+  --hig-material-regular: rgb(255 255 255 / 0.68);
+  --hig-material-thick: rgb(255 255 255 / 0.85);
+  --hig-material-filter: blur(24px) saturate(180%);
+  --hig-material-edge: rgb(255 255 255 / 0.5);
+  --hig-dim: rgb(0 0 0 / 0.35); /* behind clear glass over bright media */
+
+  /* Motion: short, interruptible, never the only signal. */
+  --hig-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hig-fast: 150ms;
+  --hig-base: 250ms;
+  --hig-slow: 400ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hig-red: #ff4245; --hig-orange: #ff9230; --hig-yellow: #ffd600;
+    --hig-green: #30d158; --hig-mint: #00dac3; --hig-teal: #00d2e0;
+    --hig-cyan: #3cd3fe; --hig-blue: #0091ff; --hig-indigo: #6d7cff;
+    --hig-purple: #db34f2; --hig-pink: #ff375f; --hig-brown: #b78a66;
+    --hig-gray: #8e8e93; --hig-gray2: #636366; --hig-gray3: #48484a;
+    --hig-gray4: #3a3a3c; --hig-gray5: #2c2c2e; --hig-gray6: #1c1c1e;
+
+    --hig-accent-text: var(--hig-blue);
+    --hig-accent-fill: #0077e6;
+    --hig-destructive-text: #ff6b6e;
+    --hig-label: #ffffff;
+    --hig-label-2: rgb(235 235 245 / 0.6);
+    --hig-label-3: rgb(235 235 245 / 0.3);
+    --hig-label-4: rgb(235 235 245 / 0.16);
+    --hig-separator: rgb(84 84 88 / 0.6);
+    --hig-fill: rgb(120 120 128 / 0.36);
+    --hig-fill-2: rgb(120 120 128 / 0.32);
+    --hig-fill-3: rgb(118 118 128 / 0.24);
+    --hig-bg: #000000;
+    --hig-bg-2: #1c1c1e;
+    --hig-bg-3: #2c2c2e;
+    --hig-bg-grouped: #000000;
+    --hig-bg-grouped-2: #1c1c1e;
+
+    --hig-material-thin: rgb(40 40 44 / 0.45);
+    --hig-material-regular: rgb(40 40 44 / 0.68);
+    --hig-material-thick: rgb(40 40 44 / 0.85);
+    --hig-material-edge: rgb(255 255 255 / 0.14);
+  }
+
+  /* A dark layer that sits above another dark layer gets lighter, not darker. */
+  .hig-elevated {
+    --hig-bg: #1c1c1e;
+    --hig-bg-2: #2c2c2e;
+    --hig-bg-3: #3a3a3c;
+    --hig-bg-grouped: #1c1c1e;
+    --hig-bg-grouped-2: #2c2c2e;
+  }
+}
+
+/* Increase Contrast: the system palette shifts a lot, so follow it. */
+@media (prefers-contrast: more) {
+  :root {
+    --hig-red: #e9152d; --hig-orange: #c55300; --hig-yellow: #a16a00;
+    --hig-green: #008932; --hig-mint: #008575; --hig-teal: #008198;
+    --hig-cyan: #007eae; --hig-blue: #1e6ef4; --hig-indigo: #564ade;
+    --hig-purple: #b02fc2; --hig-pink: #e7124d; --hig-brown: #956d51;
+    --hig-gray: #6c6c70; --hig-gray2: #8e8e93; --hig-gray3: #aeaeb2;
+    --hig-gray4: #bcbcc0; --hig-gray5: #d8d8dc; --hig-gray6: #ebebf0;
+    --hig-accent-text: #0050b3;
+    --hig-destructive-text: #b00012;
+    --hig-label-2: rgb(60 60 67 / 0.85);
+    --hig-label-3: rgb(60 60 67 / 0.7);
+    --hig-separator: rgb(60 60 67 / 0.6);
+    --hig-material-regular: rgb(255 255 255 / 0.94);
+    --hig-material-thin: rgb(255 255 255 / 0.9);
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --hig-red: #ff6165; --hig-orange: #ffa056; --hig-yellow: #fedf43;
+    --hig-green: #4ad968; --hig-mint: #54dfcb; --hig-teal: #3bddec;
+    --hig-cyan: #6dd9ff; --hig-blue: #5cb8ff; --hig-indigo: #a7aaff;
+    --hig-purple: #ea8dff; --hig-pink: #ff8ac4; --hig-brown: #dba679;
+    --hig-gray: #aeaeb2; --hig-gray2: #7c7c80; --hig-gray3: #545456;
+    --hig-gray4: #444446; --hig-gray5: #363638; --hig-gray6: #242426;
+    --hig-accent-text: var(--hig-blue);
+    --hig-destructive-text: var(--hig-red);
+    --hig-label-2: rgb(235 235 245 / 0.8);
+    --hig-label-3: rgb(235 235 245 / 0.7);
+    --hig-separator: rgb(235 235 245 / 0.5);
+    --hig-material-regular: rgb(28 28 30 / 0.94);
+    --hig-material-thin: rgb(28 28 30 / 0.9);
+  }
+}
+
+/* Reduce Transparency: glass becomes a solid surface with a visible edge. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --hig-material-thin: var(--hig-bg-2);
+    --hig-material-regular: var(--hig-bg-2);
+    --hig-material-thick: var(--hig-bg-2);
+    --hig-material-filter: none;
+    --hig-material-edge: var(--hig-separator);
+  }
+}
+
+/* Reduce Motion: keep the state change, drop the travel. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hig-fast: 0ms;
+    --hig-base: 120ms;
+    --hig-slow: 120ms;
+  }
+}
+
+/*
+  Dynamic Type. On iPhone and iPad this keyword sets the root to the reader's
+  body size (17px by default, up to 53px), so every rem and every type token
+  follows it. It is limited to touch Apple devices because on the Mac the same
+  keyword resolves to 13px, which would shrink a normal page.
+*/
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html {
+    font: -apple-system-body;
+    --hig-pt: calc(1rem / 17);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--hig-font);
+  font-size: var(--hig-body);
+  line-height: var(--hig-body-lh);
+  color: var(--hig-label);
+  background: var(--hig-bg);
+}
+
+/* A pointer-driven window reads closer and packs tighter: the Mac scale. */
+@media (hover: hover) and (pointer: fine) {
+  .hig-dense {
+    --hig-hit: 28px; /* never below 20px */
+    --hig-large-title: calc(26 * var(--hig-pt)); --hig-large-title-lh: calc(32 * var(--hig-pt));
+    --hig-title1: calc(22 * var(--hig-pt)); --hig-title1-lh: calc(26 * var(--hig-pt));
+    --hig-title2: calc(17 * var(--hig-pt)); --hig-title2-lh: calc(22 * var(--hig-pt));
+    --hig-title3: calc(15 * var(--hig-pt)); --hig-title3-lh: calc(20 * var(--hig-pt));
+    --hig-headline: calc(13 * var(--hig-pt)); --hig-headline-lh: calc(16 * var(--hig-pt));
+    --hig-body: calc(13 * var(--hig-pt)); --hig-body-lh: calc(16 * var(--hig-pt));
+    --hig-callout: calc(12 * var(--hig-pt)); --hig-callout-lh: calc(15 * var(--hig-pt));
+    --hig-subhead: calc(11 * var(--hig-pt)); --hig-subhead-lh: calc(14 * var(--hig-pt));
+    --hig-footnote: calc(10 * var(--hig-pt)); --hig-footnote-lh: calc(13 * var(--hig-pt));
+    font-size: var(--hig-body);
+    line-height: var(--hig-body-lh);
+  }
+}
+
+/* The control layer: bars and overlays that float above scrolling content. */
+.hig-glass {
+  background: var(--hig-material-regular);
+  -webkit-backdrop-filter: var(--hig-material-filter);
+  backdrop-filter: var(--hig-material-filter);
+  border: 0.5px solid var(--hig-material-edge);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
+}
+
+/*
+  Scroll edge effect: a fixed strip under a floating top bar. Content fades and
+  blurs as it passes beneath, so the bar needs no solid background. Set
+  --hig-edge to the bar's height plus the top safe area. Add .hard when the bar
+  carries a text title or many controls.
+*/
+.hig-scroll-edge {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(var(--hig-edge, 56px) + 16px);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--hig-bg) 30%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+}
+
+.hig-scroll-edge.hard {
+  background: linear-gradient(to bottom, var(--hig-bg) 60%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .hig-scroll-edge,
+  .hig-scroll-edge.hard {
+    background: var(--hig-bg);
+    border-bottom: 0.5px solid var(--hig-separator);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Every interactive thing gets a full-size hit region even if it draws smaller. */
+.hig-hit {
+  min-width: var(--hig-hit);
+  min-height: var(--hig-hit);
+  display: inline-grid;
+  place-items: center;
+}
+
+/* Text fields below 16px make iOS Safari zoom the page on focus. */
+input,
+select,
+textarea {
+  font-size: max(1rem, 16px);
+}
