@@ -89,4 +89,8 @@ The HIG is revised several times a year. `hig_page.py` reads the live pages, so 
 - Safari and Home Screen web app guidance is general web knowledge, not HIG text.
 - Tested once: each skill ran a build task and a review task against a no-skill baseline. Results were close to the baseline on keyword checks; the skills mainly added current APIs (iPhone Duo), HIG page citations and a consistent review format.
 
+## License
+
+MIT, see `LICENSE`. The license covers this repository's own text and code, not Apple's guidelines.
+
 Not affiliated with or endorsed by Apple. The Human Interface Guidelines are Apple's; read the originals at developer.apple.com/design/human-interface-guidelines.
